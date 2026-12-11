@@ -28,7 +28,7 @@ body { margin: 0; }
   flex-direction: column;
   padding: 24px 15px;
   overflow-y: auto;
-  border-right: 3px solid var(--blue);
+  border-right: 1px solid var(--border);
   background: var(--surface);
   transition: transform .2s ease;
 }
