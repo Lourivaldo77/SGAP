@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="pt">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Relatórios do professor | SGAP</title>
+    <link rel="stylesheet" href="../styles/components.css">
+    <script defer src="../src/components.js"></script>
+  </head>
+  <body>
+    <div data-sidebar></div>
+    <main class="main">
+      <div data-header></div>
+      <section class="content">
+        <div class="page-heading">
+          <div>
+            <h1>Relatórios do professor</h1>
+            <p class="muted">
+              Acompanhe o desempenho e a assiduidade das turmas.
+            </p>
+          </div>
+          <div class="btn-row">
+            <button class="btn" type="button">⇩ Exportar PDF</button>
+            <button class="btn primary" type="button">⇩ Exportar Excel</button>
+          </div>
+        </div>
+        <article class="card filter-card">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">Período de análise</h2>
+              <p class="muted">
+                Selecione os critérios do relatório.
+              </p>
+            </div>
+          </div>
+          <div class="filter-grid filter-grid-report">
+            <div class="field">
+              <label>Data inicial</label>
+              <input type="date" value="2026-12-01">
+            </div>
+            <div class="field">
+              <label>Data final</label>
+              <input type="date" value="2026-12-10">
+            </div>
+            <div class="field">
+              <label>Turma</label>
+              <select><option>Todas as turmas</option><option>10.ª A</option></select>
+            </div>
+            <button class="btn primary" type="button">Aplicar filtros</button>
+          </div>
+        </article>
+        <article class="card">
+          <h2 class="section-title">Relatórios</h2>
+          <p class="muted">
+            Consulte os indicadores por categoria.
+          </p>
+          <div class="report-tabs">
+            <button class="selected" type="button">Por turma</button>
+            <button type="button">Por disciplina</button>
+            <button type="button">Histórico de chamadas</button>
+            <button type="button">Faltas recorrentes</button>
+          </div>
+          <div class="stats three report-stats">
+            <div>
+              <p class="stat-label">
+                Percentagem de assiduidade
+              </p>
+              <p class="stat-value positive">
+                91,4%
+              </p>
+            </div>
+            <div>
+              <p class="stat-label">
+                Total de faltas
+              </p>
+              <p class="stat-value negative">
+                38
+              </p>
+            </div>
+            <div>
+              <p class="stat-label">
+                Total de alunos
+              </p>
+              <p class="stat-value">
+                124
+              </p>
+            </div>
+          </div>
+        </article>
+        <div class="report-grid">
+          <article class="card">
+            <h2 class="section-title">Evolução da assiduidade</h2>
+            <p class="muted">
+              Tendência durante o período selecionado
+            </p>
+            <div class="chart">
+              <span>01 Dez</span>
+              <span>03 Dez</span>
+              <span>05 Dez</span>
+              <span>08 Dez</span>
+              <span>10 Dez</span>
+            </div>
+          </article>
+          <article class="card">
+            <h2 class="section-title">Assiduidade por turma</h2>
+            <p class="muted">
+              Percentagem de presenças no período
+            </p>
+            <div class="meter">
+              10.ª A
+              <b style="width:82%"></b>
+              94%
+            </div>
+            <div class="meter">
+              10.ª B
+              <b style="width:73%"></b>
+              89%
+            </div>
+            <div class="meter">
+              11.ª A
+              <b style="width:66%"></b>
+              84%
+            </div>
+            <div class="meter">
+              12.ª C
+              <b style="width:78%"></b>
+              92%
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

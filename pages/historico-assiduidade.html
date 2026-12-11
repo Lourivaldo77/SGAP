@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="pt">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Histórico de assiduidade | SGAP</title>
+    <link rel="stylesheet" href="../styles/components.css">
+    <script defer src="../src/components.js"></script>
+  </head>
+  <body>
+    <div data-sidebar></div>
+    <main class="main">
+      <div data-header></div>
+      <section class="content">
+        <div class="page-heading">
+          <div>
+            <h1>Histórico de assiduidade</h1>
+            <p class="muted">
+              Consulte e analise os registos de presença.
+            </p>
+          </div>
+          <button class="btn primary" type="button">⇩ Exportar Relatório</button>
+        </div>
+        <div class="stats three">
+          <article class="card">
+            <p class="stat-label">
+              Total de registos
+            </p>
+            <p class="stat-value">
+              1.284
+            </p>
+            <p class="stat-note">
+              No período selecionado
+            </p>
+          </article>
+          <article class="card">
+            <p class="stat-label">
+              Total de presenças
+            </p>
+            <p class="stat-value positive">
+              1.126
+            </p>
+            <p class="stat-note">
+              87,7% dos registos
+            </p>
+          </article>
+          <article class="card">
+            <p class="stat-label">
+              Percentagem de assiduidade
+            </p>
+            <p class="stat-value">
+              87,7%
+            </p>
+            <p class="stat-note">
+              No período selecionado
+            </p>
+          </article>
+        </div>
+        <div class="analysis">
+          <article class="card">
+            <h2 class="section-title">Análise de assiduidade</h2>
+            <p class="muted">
+              Distribuição diária no período
+            </p>
+            <div class="bar-chart">
+              <i class="bar" style="height:60%"><span>Seg</span></i>
+              <i class="bar" style="height:82%"><span>Ter</span></i>
+              <i class="bar" style="height:70%"><span>Qua</span></i>
+              <i class="bar" style="height:92%"><span>Qui</span></i>
+              <i class="bar" style="height:76%"><span>Sex</span></i>
+            </div>
+          </article>
+          <article class="card">
+            <h2 class="section-title">Resumo por estado</h2>
+            <p class="muted">
+              Registos deste mês
+            </p>
+            <div class="meter">
+              Presente
+              <b style="width:72%"></b>
+              88%
+            </div>
+            <div class="meter meter-negative">
+              Ausente
+              <b style="width:18%"></b>
+              9%
+            </div>
+            <div class="meter meter-caution">
+              Atrasado
+              <b style="width:8%"></b>
+              3%
+            </div>
+          </article>
+        </div>
+        <article class="card filter-card">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">Filtros de pesquisa</h2>
+              <p class="muted">
+                Filtre por aluno, turma, disciplina, data ou estado.
+              </p>
+            </div>
+          </div>
+          <div class="filter-grid">
+            <div class="field">
+              <label>Aluno</label>
+              <select><option>Todos os alunos</option><option>Ana Francisco</option></select>
+            </div>
+            <div class="field">
+              <label>Turma</label>
+              <select><option>Todas as turmas</option><option>10.ª A</option></select>
+            </div>
+            <div class="field">
+              <label>Disciplina</label>
+              <select><option>Todas as disciplinas</option><option>Matemática</option></select>
+            </div>
+            <div class="field">
+              <label>Data</label>
+              <input type="date" value="2026-12-10">
+            </div>
+            <div class="field">
+              <label>Estado</label>
+              <select><option>Todos</option><option>Presente</option><option>Ausente</option><option>Atrasado</option></select>
+            </div>
+            <button class="btn primary" type="button">Filtrar</button>
+          </div>
+        </article>
+        <article class="card">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Data</th>
+                  <th>Aluno</th>
+                  <th>Turma</th>
+                  <th>Disciplina</th>
+                  <th>Hora</th>
+                  <th>Estado</th>
+                  <th>Professor</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>10/12/2026</td>
+                  <td class="person">Ana Francisco</td>
+                  <td>10.ª A</td>
+                  <td>Matemática</td>
+                  <td>07:42</td>
+                  <td><span class="badge">Presente</span></td>
+                  <td>Maria Pedro</td>
+                </tr>
+                <tr>
+                  <td>10/12/2026</td>
+                  <td class="person">Carlos Manuel</td>
+                  <td>10.ª B</td>
+                  <td>Física</td>
+                  <td>—</td>
+                  <td><span class="badge absent">Ausente</span></td>
+                  <td>José António</td>
+                </tr>
+                <tr>
+                  <td>09/12/2026</td>
+                  <td class="person">Marta Joaquim</td>
+                  <td>11.ª A</td>
+                  <td>Biologia</td>
+                  <td>08:13</td>
+                  <td><span class="badge late">Atrasado</span></td>
+                  <td>Teresa João</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>
