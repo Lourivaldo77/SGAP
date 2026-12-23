@@ -1,0 +1,156 @@
+{"table_name":"auditoria","column_name":"id_auditoria","data_type":"bigint","udt_name":"int8","is_nullable":"NO","column_default":null,"ordinal_position":1}
+{"table_name":"auditoria","column_name":"id_utilizador","data_type":"bigint","udt_name":"int8","is_nullable":"YES","column_default":null,"ordinal_position":2}
+{"table_name":"auditoria","column_name":"acao","data_type":"character varying","udt_name":"varchar","is_nullable":"NO","column_default":null,"ordinal_position":3}
+{"table_name":"auditoria","column_name":"entidade","data_type":"character varying","udt_name":"varchar","is_nullable":"NO","column_default":null,"ordinal_position":4}
+{"table_name":"auditoria","column_name":"id_registo","data_type":"character varying","udt_name":"varchar","is_nullable":"YES","column_default":null,"ordinal_position":5}
+{"table_name":"auditoria","column_name":"dados_anteriores","data_type":"jsonb","udt_name":"jsonb","is_nullable":"YES","column_default":null,"ordinal_position":6}
+{"table_name":"auditoria","column_name":"dados_novos","data_type":"jsonb","udt_name":"jsonb","is_nullable":"YES","column_default":null,"ordinal_position":7}
+{"table_name":"auditoria","column_name":"ip_address","data_type":"inet","udt_name":"inet","is_nullable":"YES","column_default":null,"ordinal_position":8}
+{"table_name":"auditoria","column_name":"user_agent","data_type":"text","udt_name":"text","is_nullable":"YES","column_default":null,"ordinal_position":9}
+{"table_name":"auditoria","column_name":"ocorrido_em","data_type":"timestamp with time zone","udt_name":"timestamptz","is_nullable":"NO","column_default":"now()","ordinal_position":10}
+{"table_name":"aulas","column_name":"id_aula","data_type":"bigint","udt_name":"int8","is_nullable":"NO","column_default":null,"ordinal_position":1}
+{"table_name":"aulas","column_name":"id_turma","data_type":"bigint","udt_name":"int8","is_nullable":"NO","column_default":null,"ordinal_position":2}
+{"table_name":"aulas","column_name":"id_disciplina","data_type":"bigint","udt_name":"int8","is_nullable":"NO","column_default":null,"ordinal_position":3}
+{"table_name":"aulas","column_name":"id_formador","data_type":"bigint","udt_name":"int8","is_nullable":"NO","column_default":null,"ordinal_position":4}
+{"table_name":"aulas","column_name":"id_horario","data_type":"bigint","udt_name":"int8","is_nullable":"YES","column_default":null,"ordinal_position":5}
+{"table_name":"aulas","column_name":"data_aula","data_type":"date","udt_name":"date","is_nullable":"NO","column_default":null,"ordinal_position":6}
+{"table_name":"aulas","column_name":"hora_inicio","data_type":"time without time zone","udt_name":"time","is_nullable":"NO","column_default":null,"ordinal_position":7}
+{"table_name":"aulas","column_name":"hora_fim","data_type":"time without time zone","udt_name":"time","is_nullable":"NO","column_default":null,"ordinal_position":8}
+{"table_name":"aulas","column_name":"tolerancia_minutos","data_type":"integer","udt_name":"int4","is_nullable":"NO","column_default":"0","ordinal_position":9}
+{"table_name":"aulas","column_name":"estado","data_type":"USER-DEFINED","udt_name":"estado_aula","is_nullable":"NO","column_default":"'AGENDADA'::estado_aula","ordinal_position":10}
+{"table_name":"aulas","column_name":"observacao","data_type":"text","udt_name":"text","is_nullable":"YES","column_default":null,"ordinal_position":11}
+{"table_name":"aulas","column_name":"created_at","data_type":"timestamp with time zone","udt_name":"timestamptz","is_nullable":"NO","column_default":"now()","ordinal_position":12}
+{"table_name":"aulas","column_name":"updated_at","data_type":"timestamp with time zone","udt_name":"timestamptz","is_nullable":"NO","column_default":"now()","ordinal_position":13}
+{"table_name":"codigos_qr","column_name":"id_codigo_qr","data_type":"uuid","udt_name":"uuid","is_nullable":"NO","column_default":"gen_random_uuid()","ordinal_position":1}
+{"table_name":"codigos_qr","column_name":"id_marcacao","data_type":"bigint","udt_name":"int8","is_nullable":"NO","column_default":null,"ordinal_position":2}
+{"table_name":"codigos_qr","column_name":"codigo_hash","data_type":"text","udt_name":"text","is_nullable":"NO","column_default":null,"ordinal_position":3}
+{"table_name":"codigos_qr","column_name":"tipo","data_type":"USER-DEFINED","udt_name":"tipo_codigo_qr","is_nullable":"NO","column_default":"'PRESENCA'::tipo_codigo_qr","ordinal_position":4}
+{"table_name":"codigos_qr","column_name":"criado_em","data_type":"timestamp with time zone","udt_name":"timestamptz","is_nullable":"NO","column_default":"now()","ordinal_position":5}
+{"table_name":"codigos_qr","column_name":"expira_em","data_type":"timestamp with time zone","udt_name":"timestamptz","is_nullable":"NO","column_default":null,"ordinal_position":6}
+{"table_name":"codigos_qr","column_name":"revogado_em","data_type":"timestamp with time zone","udt_name":"timestamptz","is_nullable":"YES","column_default":null,"ordinal_position":7}
+{"table_name":"correcoes_presenca","column_name":"id_correcao","data_type":"bigint","udt_name":"int8","is_nullable":"NO","column_default":null,"ordinal_position":1}
+{"table_name":"correcoes_presenca","column_name":"id_presenca","data_type":"bigint","udt_name":"int8","is_nullable":"NO","column_default":null,"ordinal_position":2}
+{"table_name":"correcoes_presenca","column_name":"id_administrador","data_type":"bigint","udt_name":"int8","is_nullable":"NO","column_default":null,"ordinal_position":3}
+{"table_name":"correcoes_presenca","column_name":"estado_anterior","data_type":"USER-DEFINED","udt_name":"estado_presenca","is_nullable":"NO","column_default":null,"ordinal_position":4}
+{"table_name":"correcoes_presenca","column_name":"estado_novo","data_type":"USER-DEFINED","udt_name":"estado_presenca","is_nullable":"NO","column_default":null,"ordinal_position":5}
+{"table_name":"correcoes_presenca","column_name":"motivo","data_type":"text","udt_name":"text","is_nullable":"NO","column_default":null,"ordinal_position":6}
+{"table_name":"correcoes_presenca","column_name":"corrigida_em","data_type":"timestamp with time zone","udt_name":"timestamptz","is_nullable":"NO","column_default":"now()","ordinal_position":7}
+{"table_name":"cursos","column_name":"id_curso","data_type":"bigint","udt_name":"int8","is_nullable":"NO","column_default":null,"ordinal_position":1}
+{"table_name":"cursos","column_name":"nome","data_type":"character varying","udt_name":"varchar","is_nullable":"NO","column_default":null,"ordinal_position":2}
+{"table_name":"cursos","column_name":"descricao","data_type":"text","udt_name":"text","is_nullable":"YES","column_default":null,"ordinal_position":3}
+{"table_name":"cursos","column_name":"duracao_meses","data_type":"integer","udt_name":"int4","is_nullable":"YES","column_default":null,"ordinal_position":4}
+{"table_name":"cursos","column_name":"estado","data_type":"USER-DEFINED","udt_name":"estado_registo","is_nullable":"NO","column_default":"'ATIVO'::estado_registo","ordinal_position":5}
+{"table_name":"cursos","column_name":"created_at","data_type":"timestamp with time zone","udt_name":"timestamptz","is_nullable":"NO","column_default":"now()","ordinal_position":6}
+{"table_name":"cursos","column_name":"updated_at","data_type":"timestamp with time zone","udt_name":"timestamptz","is_nullable":"NO","column_default":"now()","ordinal_position":7}
+{"table_name":"disciplinas","column_name":"id_disciplina","data_type":"bigint","udt_name":"int8","is_nullable":"NO","column_default":null,"ordinal_position":1}
+{"table_name":"disciplinas","column_name":"id_curso","data_type":"bigint","udt_name":"int8","is_nullable":"NO","column_default":null,"ordinal_position":2}
+{"table_name":"disciplinas","column_name":"nome","data_type":"character varying","udt_name":"varchar","is_nullable":"NO","column_default":null,"ordinal_position":3}
+{"table_name":"disciplinas","column_name":"carga_horaria","data_type":"integer","udt_name":"int4","is_nullable":"YES","column_default":null,"ordinal_position":4}
+{"table_name":"disciplinas","column_name":"descricao","data_type":"text","udt_name":"text","is_nullable":"YES","column_default":null,"ordinal_position":5}
+{"table_name":"disciplinas","column_name":"created_at","data_type":"timestamp with time zone","udt_name":"timestamptz","is_nullable":"NO","column_default":"now()","ordinal_position":6}
+{"table_name":"disciplinas","column_name":"updated_at","data_type":"timestamp with time zone","udt_name":"timestamptz","is_nullable":"NO","column_default":"now()","ordinal_position":7}
+{"table_name":"faltas","column_name":"id_falta","data_type":"bigint","udt_name":"int8","is_nullable":"NO","column_default":null,"ordinal_position":1}
+{"table_name":"faltas","column_name":"id_presenca","data_type":"bigint","udt_name":"int8","is_nullable":"NO","column_default":null,"ordinal_position":2}
+{"table_name":"faltas","column_name":"motivo","data_type":"text","udt_name":"text","is_nullable":"YES","column_default":null,"ordinal_position":3}
+{"table_name":"faltas","column_name":"justificada","data_type":"boolean","udt_name":"bool","is_nullable":"NO","column_default":"false","ordinal_position":4}
+{"table_name":"faltas","column_name":"data_justificacao","data_type":"timestamp with time zone","udt_name":"timestamptz","is_nullable":"YES","column_default":null,"ordinal_position":5}
+{"table_name":"faltas","column_name":"estado_justificacao","data_type":"USER-DEFINED","udt_name":"estado_justificacao","is_nullable":"NO","column_default":"'PENDENTE'::estado_justificacao","ordinal_position":6}
+{"table_name":"faltas","column_name":"analisada_por","data_type":"bigint","udt_name":"int8","is_nullable":"YES","column_default":null,"ordinal_position":7}
+{"table_name":"faltas","column_name":"analisada_em","data_type":"timestamp with time zone","udt_name":"timestamptz","is_nullable":"YES","column_default":null,"ordinal_position":8}
+{"table_name":"faltas","column_name":"observacao_analise","data_type":"text","udt_name":"text","is_nullable":"YES","column_default":null,"ordinal_position":9}
+{"table_name":"faltas","column_name":"created_at","data_type":"timestamp with time zone","udt_name":"timestamptz","is_nullable":"NO","column_default":"now()","ordinal_position":10}
+{"table_name":"faltas","column_name":"updated_at","data_type":"timestamp with time zone","udt_name":"timestamptz","is_nullable":"NO","column_default":"now()","ordinal_position":11}
+{"table_name":"formador_disciplinas","column_name":"id_formador","data_type":"bigint","udt_name":"int8","is_nullable":"NO","column_default":null,"ordinal_position":1}
+{"table_name":"formador_disciplinas","column_name":"id_disciplina","data_type":"bigint","udt_name":"int8","is_nullable":"NO","column_default":null,"ordinal_position":2}
+{"table_name":"formadores","column_name":"id_formador","data_type":"bigint","udt_name":"int8","is_nullable":"NO","column_default":null,"ordinal_position":1}
+{"table_name":"formadores","column_name":"id_utilizador","data_type":"bigint","udt_name":"int8","is_nullable":"NO","column_default":null,"ordinal_position":2}
+{"table_name":"formadores","column_name":"numero_funcionario","data_type":"character varying","udt_name":"varchar","is_nullable":"YES","column_default":null,"ordinal_position":3}
+{"table_name":"formadores","column_name":"especialidade","data_type":"character varying","udt_name":"varchar","is_nullable":"YES","column_default":null,"ordinal_position":4}
+{"table_name":"formadores","column_name":"created_at","data_type":"timestamp with time zone","udt_name":"timestamptz","is_nullable":"NO","column_default":"now()","ordinal_position":5}
+{"table_name":"formandos","column_name":"id_formando","data_type":"bigint","udt_name":"int8","is_nullable":"NO","column_default":null,"ordinal_position":1}
+{"table_name":"formandos","column_name":"id_utilizador","data_type":"bigint","udt_name":"int8","is_nullable":"NO","column_default":null,"ordinal_position":2}
+{"table_name":"formandos","column_name":"numero_processo","data_type":"character varying","udt_name":"varchar","is_nullable":"NO","column_default":null,"ordinal_position":3}
+{"table_name":"formandos","column_name":"data_nascimento","data_type":"date","udt_name":"date","is_nullable":"YES","column_default":null,"ordinal_position":4}
+{"table_name":"formandos","column_name":"created_at","data_type":"timestamp with time zone","udt_name":"timestamptz","is_nullable":"NO","column_default":"now()","ordinal_position":5}
+{"table_name":"historico_presencas","column_name":"id_historico","data_type":"bigint","udt_name":"int8","is_nullable":"NO","column_default":null,"ordinal_position":1}
+{"table_name":"historico_presencas","column_name":"id_presenca","data_type":"bigint","udt_name":"int8","is_nullable":"NO","column_default":null,"ordinal_position":2}
+{"table_name":"historico_presencas","column_name":"estado_anterior","data_type":"USER-DEFINED","udt_name":"estado_presenca","is_nullable":"YES","column_default":null,"ordinal_position":3}
+{"table_name":"historico_presencas","column_name":"estado_novo","data_type":"USER-DEFINED","udt_name":"estado_presenca","is_nullable":"NO","column_default":null,"ordinal_position":4}
+{"table_name":"historico_presencas","column_name":"alterado_por","data_type":"bigint","udt_name":"int8","is_nullable":"YES","column_default":null,"ordinal_position":5}
+{"table_name":"historico_presencas","column_name":"motivo","data_type":"text","udt_name":"text","is_nullable":"YES","column_default":null,"ordinal_position":6}
+{"table_name":"historico_presencas","column_name":"alterado_em","data_type":"timestamp with time zone","udt_name":"timestamptz","is_nullable":"NO","column_default":"now()","ordinal_position":7}
+{"table_name":"horarios","column_name":"id_horario","data_type":"bigint","udt_name":"int8","is_nullable":"NO","column_default":null,"ordinal_position":1}
+{"table_name":"horarios","column_name":"id_turma","data_type":"bigint","udt_name":"int8","is_nullable":"NO","column_default":null,"ordinal_position":2}
+{"table_name":"horarios","column_name":"id_disciplina","data_type":"bigint","udt_name":"int8","is_nullable":"NO","column_default":null,"ordinal_position":3}
+{"table_name":"horarios","column_name":"id_formador","data_type":"bigint","udt_name":"int8","is_nullable":"NO","column_default":null,"ordinal_position":4}
+{"table_name":"horarios","column_name":"dia_semana","data_type":"smallint","udt_name":"int2","is_nullable":"NO","column_default":null,"ordinal_position":5}
+{"table_name":"horarios","column_name":"hora_inicio","data_type":"time without time zone","udt_name":"time","is_nullable":"NO","column_default":null,"ordinal_position":6}
+{"table_name":"horarios","column_name":"hora_fim","data_type":"time without time zone","udt_name":"time","is_nullable":"NO","column_default":null,"ordinal_position":7}
+{"table_name":"horarios","column_name":"sala","data_type":"character varying","udt_name":"varchar","is_nullable":"YES","column_default":null,"ordinal_position":8}
+{"table_name":"horarios","column_name":"data_inicio","data_type":"date","udt_name":"date","is_nullable":"YES","column_default":null,"ordinal_position":9}
+{"table_name":"horarios","column_name":"data_fim","data_type":"date","udt_name":"date","is_nullable":"YES","column_default":null,"ordinal_position":10}
+{"table_name":"horarios","column_name":"estado","data_type":"USER-DEFINED","udt_name":"estado_registo","is_nullable":"NO","column_default":"'ATIVO'::estado_registo","ordinal_position":11}
+{"table_name":"horarios","column_name":"created_at","data_type":"timestamp with time zone","udt_name":"timestamptz","is_nullable":"NO","column_default":"now()","ordinal_position":12}
+{"table_name":"marcacoes","column_name":"id_marcacao","data_type":"bigint","udt_name":"int8","is_nullable":"NO","column_default":null,"ordinal_position":1}
+{"table_name":"marcacoes","column_name":"id_aula","data_type":"bigint","udt_name":"int8","is_nullable":"NO","column_default":null,"ordinal_position":2}
+{"table_name":"marcacoes","column_name":"aberta_por","data_type":"bigint","udt_name":"int8","is_nullable":"NO","column_default":null,"ordinal_position":3}
+{"table_name":"marcacoes","column_name":"estado","data_type":"USER-DEFINED","udt_name":"estado_marcacao","is_nullable":"NO","column_default":"'ABERTA'::estado_marcacao","ordinal_position":4}
+{"table_name":"marcacoes","column_name":"aberta_em","data_type":"timestamp with time zone","udt_name":"timestamptz","is_nullable":"NO","column_default":"now()","ordinal_position":5}
+{"table_name":"marcacoes","column_name":"encerrada_em","data_type":"timestamp with time zone","udt_name":"timestamptz","is_nullable":"YES","column_default":null,"ordinal_position":6}
+{"table_name":"marcacoes","column_name":"encerrada_por","data_type":"bigint","udt_name":"int8","is_nullable":"YES","column_default":null,"ordinal_position":7}
+{"table_name":"matriculas","column_name":"id_matricula","data_type":"bigint","udt_name":"int8","is_nullable":"NO","column_default":null,"ordinal_position":1}
+{"table_name":"matriculas","column_name":"id_formando","data_type":"bigint","udt_name":"int8","is_nullable":"NO","column_default":null,"ordinal_position":2}
+{"table_name":"matriculas","column_name":"id_turma","data_type":"bigint","udt_name":"int8","is_nullable":"NO","column_default":null,"ordinal_position":3}
+{"table_name":"matriculas","column_name":"data_matricula","data_type":"date","udt_name":"date","is_nullable":"NO","column_default":"CURRENT_DATE","ordinal_position":4}
+{"table_name":"matriculas","column_name":"estado","data_type":"USER-DEFINED","udt_name":"estado_matricula","is_nullable":"NO","column_default":"'ATIVA'::estado_matricula","ordinal_position":5}
+{"table_name":"matriculas","column_name":"observacao","data_type":"text","udt_name":"text","is_nullable":"YES","column_default":null,"ordinal_position":6}
+{"table_name":"matriculas","column_name":"created_at","data_type":"timestamp with time zone","udt_name":"timestamptz","is_nullable":"NO","column_default":"now()","ordinal_position":7}
+{"table_name":"matriculas","column_name":"updated_at","data_type":"timestamp with time zone","udt_name":"timestamptz","is_nullable":"NO","column_default":"now()","ordinal_position":8}
+{"table_name":"perfil_permissoes","column_name":"id_perfil","data_type":"bigint","udt_name":"int8","is_nullable":"NO","column_default":null,"ordinal_position":1}
+{"table_name":"perfil_permissoes","column_name":"id_permissao","data_type":"bigint","udt_name":"int8","is_nullable":"NO","column_default":null,"ordinal_position":2}
+{"table_name":"perfis","column_name":"id_perfil","data_type":"bigint","udt_name":"int8","is_nullable":"NO","column_default":null,"ordinal_position":1}
+{"table_name":"perfis","column_name":"nome","data_type":"character varying","udt_name":"varchar","is_nullable":"NO","column_default":null,"ordinal_position":2}
+{"table_name":"perfis","column_name":"descricao","data_type":"text","udt_name":"text","is_nullable":"YES","column_default":null,"ordinal_position":3}
+{"table_name":"perfis","column_name":"created_at","data_type":"timestamp with time zone","udt_name":"timestamptz","is_nullable":"NO","column_default":"now()","ordinal_position":4}
+{"table_name":"perfis","column_name":"updated_at","data_type":"timestamp with time zone","udt_name":"timestamptz","is_nullable":"NO","column_default":"now()","ordinal_position":5}
+{"table_name":"permissoes","column_name":"id_permissao","data_type":"bigint","udt_name":"int8","is_nullable":"NO","column_default":null,"ordinal_position":1}
+{"table_name":"permissoes","column_name":"codigo","data_type":"character varying","udt_name":"varchar","is_nullable":"NO","column_default":null,"ordinal_position":2}
+{"table_name":"permissoes","column_name":"descricao","data_type":"text","udt_name":"text","is_nullable":"NO","column_default":null,"ordinal_position":3}
+{"table_name":"permissoes","column_name":"created_at","data_type":"timestamp with time zone","udt_name":"timestamptz","is_nullable":"NO","column_default":"now()","ordinal_position":4}
+{"table_name":"presencas","column_name":"id_presenca","data_type":"bigint","udt_name":"int8","is_nullable":"NO","column_default":null,"ordinal_position":1}
+{"table_name":"presencas","column_name":"id_aula","data_type":"bigint","udt_name":"int8","is_nullable":"NO","column_default":null,"ordinal_position":2}
+{"table_name":"presencas","column_name":"id_utilizador","data_type":"bigint","udt_name":"int8","is_nullable":"NO","column_default":null,"ordinal_position":3}
+{"table_name":"presencas","column_name":"estado","data_type":"USER-DEFINED","udt_name":"estado_presenca","is_nullable":"NO","column_default":null,"ordinal_position":4}
+{"table_name":"presencas","column_name":"registada_em","data_type":"timestamp with time zone","udt_name":"timestamptz","is_nullable":"NO","column_default":"now()","ordinal_position":5}
+{"table_name":"presencas","column_name":"metodo","data_type":"character varying","udt_name":"varchar","is_nullable":"NO","column_default":"'QR'::character varying","ordinal_position":6}
+{"table_name":"presencas","column_name":"observacao","data_type":"text","udt_name":"text","is_nullable":"YES","column_default":null,"ordinal_position":7}
+{"table_name":"presencas","column_name":"created_at","data_type":"timestamp with time zone","udt_name":"timestamptz","is_nullable":"NO","column_default":"now()","ordinal_position":8}
+{"table_name":"presencas","column_name":"updated_at","data_type":"timestamp with time zone","udt_name":"timestamptz","is_nullable":"NO","column_default":"now()","ordinal_position":9}
+{"table_name":"sessoes","column_name":"id_sessao","data_type":"uuid","udt_name":"uuid","is_nullable":"NO","column_default":"gen_random_uuid()","ordinal_position":1}
+{"table_name":"sessoes","column_name":"id_utilizador","data_type":"bigint","udt_name":"int8","is_nullable":"NO","column_default":null,"ordinal_position":2}
+{"table_name":"sessoes","column_name":"refresh_token_hash","data_type":"text","udt_name":"text","is_nullable":"NO","column_default":null,"ordinal_position":3}
+{"table_name":"sessoes","column_name":"ip_address","data_type":"inet","udt_name":"inet","is_nullable":"YES","column_default":null,"ordinal_position":4}
+{"table_name":"sessoes","column_name":"user_agent","data_type":"text","udt_name":"text","is_nullable":"YES","column_default":null,"ordinal_position":5}
+{"table_name":"sessoes","column_name":"expira_em","data_type":"timestamp with time zone","udt_name":"timestamptz","is_nullable":"NO","column_default":null,"ordinal_position":6}
+{"table_name":"sessoes","column_name":"revogada_em","data_type":"timestamp with time zone","udt_name":"timestamptz","is_nullable":"YES","column_default":null,"ordinal_position":7}
+{"table_name":"sessoes","column_name":"created_at","data_type":"timestamp with time zone","udt_name":"timestamptz","is_nullable":"NO","column_default":"now()","ordinal_position":8}
+{"table_name":"turmas","column_name":"id_turma","data_type":"bigint","udt_name":"int8","is_nullable":"NO","column_default":null,"ordinal_position":1}
+{"table_name":"turmas","column_name":"id_curso","data_type":"bigint","udt_name":"int8","is_nullable":"NO","column_default":null,"ordinal_position":2}
+{"table_name":"turmas","column_name":"codigo","data_type":"character varying","udt_name":"varchar","is_nullable":"NO","column_default":null,"ordinal_position":3}
+{"table_name":"turmas","column_name":"ano","data_type":"integer","udt_name":"int4","is_nullable":"NO","column_default":null,"ordinal_position":4}
+{"table_name":"turmas","column_name":"turno","data_type":"character varying","udt_name":"varchar","is_nullable":"YES","column_default":null,"ordinal_position":5}
+{"table_name":"turmas","column_name":"data_inicio","data_type":"date","udt_name":"date","is_nullable":"YES","column_default":null,"ordinal_position":6}
+{"table_name":"turmas","column_name":"data_fim","data_type":"date","udt_name":"date","is_nullable":"YES","column_default":null,"ordinal_position":7}
+{"table_name":"turmas","column_name":"estado","data_type":"USER-DEFINED","udt_name":"estado_registo","is_nullable":"NO","column_default":"'ATIVO'::estado_registo","ordinal_position":8}
+{"table_name":"turmas","column_name":"created_at","data_type":"timestamp with time zone","udt_name":"timestamptz","is_nullable":"NO","column_default":"now()","ordinal_position":9}
+{"table_name":"turmas","column_name":"updated_at","data_type":"timestamp with time zone","udt_name":"timestamptz","is_nullable":"NO","column_default":"now()","ordinal_position":10}
+{"table_name":"utilizadores","column_name":"id_utilizador","data_type":"bigint","udt_name":"int8","is_nullable":"NO","column_default":null,"ordinal_position":1}
+{"table_name":"utilizadores","column_name":"id_perfil","data_type":"bigint","udt_name":"int8","is_nullable":"NO","column_default":null,"ordinal_position":2}
+{"table_name":"utilizadores","column_name":"nome","data_type":"character varying","udt_name":"varchar","is_nullable":"NO","column_default":null,"ordinal_position":3}
+{"table_name":"utilizadores","column_name":"email","data_type":"character varying","udt_name":"varchar","is_nullable":"NO","column_default":null,"ordinal_position":4}
+{"table_name":"utilizadores","column_name":"password_hash","data_type":"text","udt_name":"text","is_nullable":"NO","column_default":null,"ordinal_position":5}
+{"table_name":"utilizadores","column_name":"telefone","data_type":"character varying","udt_name":"varchar","is_nullable":"YES","column_default":null,"ordinal_position":6}
+{"table_name":"utilizadores","column_name":"estado","data_type":"USER-DEFINED","udt_name":"estado_utilizador","is_nullable":"NO","column_default":"'ATIVO'::estado_utilizador","ordinal_position":7}
+{"table_name":"utilizadores","column_name":"ultimo_acesso","data_type":"timestamp with time zone","udt_name":"timestamptz","is_nullable":"YES","column_default":null,"ordinal_position":8}
+{"table_name":"utilizadores","column_name":"created_at","data_type":"timestamp with time zone","udt_name":"timestamptz","is_nullable":"NO","column_default":"now()","ordinal_position":9}
+{"table_name":"utilizadores","column_name":"updated_at","data_type":"timestamp with time zone","udt_name":"timestamptz","is_nullable":"NO","column_default":"now()","ordinal_position":10}

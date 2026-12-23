@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="sgap-api-base-url" content="">
+    <title>Gestão de turmas | SGAP</title>
+    <link rel="stylesheet" href="../styles/components.css">
+    <link rel="stylesheet" href="../styles/gestao-turmas.css">
+    <script defer src="../src/components.js"></script>
+    <script defer src="../src/services/api.js"></script>
+    <script defer src="../src/gestao-turmas.js"></script>
+  </head>
+  <body>
+    <div data-sidebar-src="../components/admin-sidebar.html"></div>
+    <main class="main">
+      <div data-header-src="../components/admin-header.html"></div>
+      <section class="auth-gate" id="auth-gate" aria-labelledby="auth-title">
+        <article class="card auth-card">
+          <span class="auth-icon" aria-hidden="true">♙</span>
+          <h1 id="auth-title">Iniciar sessão</h1>
+          <p class="muted">Autentique-se com a sua conta SGAP para gerir as turmas.</p>
+          <form id="login-form" novalidate>
+            <div class="field"><label for="login-email">Email</label><input id="login-email" name="email" type="email" autocomplete="username" required maxlength="254"></div>
+            <div class="field"><label for="login-password">Palavra-passe</label><input id="login-password" name="password" type="password" autocomplete="current-password" required maxlength="256"></div>
+            <p class="form-message error-message" id="login-error" role="alert" hidden></p>
+            <button class="btn primary" id="login-submit" type="submit">Iniciar sessão</button>
+          </form>
+        </article>
+      </section>
+
+      <section class="content classes-content" id="classes-content" hidden>
+        <nav class="page-crumb" aria-label="Navegação estrutural"><a href="index.php">Início</a><span>/</span><span>Administrador</span><span>/</span><strong>Gestão de turmas</strong></nav>
+        <div class="page-heading">
+          <div><h1>Gestão de turmas</h1><p class="muted">Organize a instituição com informação sempre à mão.</p></div>
+          <button class="btn primary" id="add-class" type="button">＋ Adicionar turma</button>
+        </div>
+
+        <div class="stats three class-stats" aria-label="Indicadores de turmas">
+          <article class="card"><div class="stat-top"><span class="stat-label">Turmas ativas</span><span class="stat-icon">▦</span></div><p class="stat-value" id="active-count">—</p><p class="stat-note">Estado ATIVO no registo</p></article>
+          <article class="card"><div class="stat-top"><span class="stat-label">Matrículas ativas</span><span class="stat-icon">♙</span></div><p class="stat-value" id="student-count">—</p><p class="stat-note">Matrículas com estado ATIVA</p></article>
+          <article class="card"><div class="stat-top"><span class="stat-label">Vagas disponíveis</span><span class="stat-icon">＋</span></div><p class="stat-value unavailable-value">Não definida</p><p class="stat-note">A base de dados não regista capacidade por turma</p></article>
+        </div>
+
+        <article class="card classes-card">
+          <div class="section-head"><div><h2 class="section-title">Turmas</h2><p class="muted">Pesquise, filtre e aceda aos registos da instituição.</p></div><span class="result-total" id="result-total"></span></div>
+          <form class="class-filters" id="class-filters">
+            <div class="field class-search"><label for="class-query">Pesquisa</label><input id="class-query" type="search" placeholder="Código ou curso"></div>
+            <div class="field"><label for="course-filter">Curso</label><select id="course-filter"><option value="">Todos os cursos</option></select></div>
+            <div class="field"><label for="state-filter">Estado</label><select id="state-filter"><option value="">Todos os estados</option></select></div>
+            <div class="filter-actions"><button class="btn primary" type="submit">Filtrar</button><button class="btn" id="clear-filters" type="button">Limpar</button></div>
+          </form>
+          <p class="form-message error-message" id="load-error" role="alert" hidden></p>
+          <p class="load-state" id="load-state" aria-live="polite" hidden>A carregar turmas…</p>
+          <div class="table-wrap class-table-wrap"><table class="class-table"><thead><tr><th scope="col">Código</th><th scope="col">Curso</th><th scope="col">Formadores nos horários</th><th scope="col">Matrículas ativas</th><th scope="col">Data de início</th><th scope="col">Estado</th><th scope="col">Ações</th></tr></thead><tbody id="class-rows"></tbody></table></div>
+          <div class="empty-state" id="empty-state" hidden>Não foram encontradas turmas para estes filtros.</div>
+          <div class="pagination"><span id="page-summary" aria-live="polite"></span><div class="pagination-controls"><label for="page-size">Por página</label><select id="page-size" aria-label="Registos por página"><option>10</option><option>20</option><option>50</option></select><button class="btn page-button" id="previous-page" type="button">Anterior</button><div id="page-numbers" class="page-numbers" aria-label="Páginas"></div><button class="btn page-button" id="next-page" type="button">Seguinte</button></div></div>
+        </article>
+      </section>
+    </main>
+
+    <dialog id="class-dialog" class="class-dialog" aria-labelledby="dialog-title">
+      <form id="class-form" method="dialog">
+        <div class="dialog-head"><div><p class="eyebrow" id="dialog-eyebrow">Nova turma</p><h2 id="dialog-title">Adicionar turma</h2></div><button class="icon-button" type="button" data-close aria-label="Fechar">×</button></div>
+        <div class="dialog-body">
+          <div class="form-grid">
+            <div class="field"><label for="class-code">Código</label><input id="class-code" name="codigo" required maxlength="50"></div>
+            <div class="field"><label for="class-course">Curso</label><select id="class-course" name="id_curso" required><option value="">Selecione um curso</option></select></div>
+            <div class="field"><label for="class-year">Ano letivo</label><input id="class-year" name="ano" type="number" min="2000" max="2200" required></div>
+            <div class="field"><label for="class-shift">Turno</label><input id="class-shift" name="turno" maxlength="60"></div>
+            <div class="field"><label for="class-start">Data de início</label><input id="class-start" name="data_inicio" type="date"></div>
+            <div class="field"><label for="class-end">Data de fim</label><input id="class-end" name="data_fim" type="date"></div>
+            <div class="field"><label for="class-status">Estado</label><select id="class-status" name="estado" required></select></div>
+          </div>
+          <p class="form-message error-message" id="class-form-error" role="alert" hidden></p>
+        </div>
+        <div class="dialog-foot"><button class="btn" type="button" data-close>Cancelar</button><button class="btn primary" id="save-class" type="submit">Guardar turma</button></div>
+      </form>
+    </dialog>
+
+    <dialog id="students-dialog" class="class-dialog students-dialog" aria-labelledby="students-title">
+      <div class="dialog-head"><div><p class="eyebrow">Matrículas da turma</p><h2 id="students-title">Formandos</h2></div><button class="icon-button" type="button" data-close aria-label="Fechar">×</button></div>
+      <div class="dialog-body">
+        <form id="enrolment-form" class="enrolment-form">
+          <div class="field"><label for="available-students">Associar formando existente</label><select id="available-students" name="id_formando" required><option value="">Selecione um formando</option></select></div>
+          <button class="btn primary" id="enrol-submit" type="submit">Matricular</button>
+        </form>
+        <p class="form-message error-message" id="students-error" role="alert" hidden></p>
+        <p class="load-state" id="students-loading" aria-live="polite" hidden>A carregar formandos…</p>
+        <div class="table-wrap students-table-wrap"><table class="class-table"><thead><tr><th scope="col">Número de processo</th><th scope="col">Formando</th><th scope="col">Data de matrícula</th><th scope="col">Estado</th><th scope="col">Ação</th></tr></thead><tbody id="student-rows"></tbody></table></div>
+        <div class="empty-state" id="students-empty" hidden>Esta turma ainda não tem matrículas.</div>
+      </div>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

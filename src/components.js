@@ -4,10 +4,11 @@
     header: "../components/header.html",
   };
 
-  async function loadComponent(selector, path) {
+  async function loadComponent(selector, fallbackPath) {
     const element = document.querySelector(selector);
 
     if (!element) return;
+    const path = element.dataset.sidebarSrc || element.dataset.headerSrc || fallbackPath;
 
     try {
       const response = await fetch(path);

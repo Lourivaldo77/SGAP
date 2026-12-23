@@ -1,0 +1,495 @@
+========== COLUNAS ==========
+┌─────────┬────────────────────────┬───────────────────────┬────────────────────────────┬───────────────────────┬─────────────┬───────────────────────────────────┬──────────────────┐
+│ (index) │ table_name             │ column_name           │ data_type                  │ udt_name              │ is_nullable │ column_default                    │ ordinal_position │
+├─────────┼────────────────────────┼───────────────────────┼────────────────────────────┼───────────────────────┼─────────────┼───────────────────────────────────┼──────────────────┤
+│ 0       │ 'auditoria'            │ 'id_auditoria'        │ 'bigint'                   │ 'int8'                │ 'NO'        │ null                              │ 1                │
+│ 1       │ 'auditoria'            │ 'id_utilizador'       │ 'bigint'                   │ 'int8'                │ 'YES'       │ null                              │ 2                │
+│ 2       │ 'auditoria'            │ 'acao'                │ 'character varying'        │ 'varchar'             │ 'NO'        │ null                              │ 3                │
+│ 3       │ 'auditoria'            │ 'entidade'            │ 'character varying'        │ 'varchar'             │ 'NO'        │ null                              │ 4                │
+│ 4       │ 'auditoria'            │ 'id_registo'          │ 'character varying'        │ 'varchar'             │ 'YES'       │ null                              │ 5                │
+│ 5       │ 'auditoria'            │ 'dados_anteriores'    │ 'jsonb'                    │ 'jsonb'               │ 'YES'       │ null                              │ 6                │
+│ 6       │ 'auditoria'            │ 'dados_novos'         │ 'jsonb'                    │ 'jsonb'               │ 'YES'       │ null                              │ 7                │
+│ 7       │ 'auditoria'            │ 'ip_address'          │ 'inet'                     │ 'inet'                │ 'YES'       │ null                              │ 8                │
+│ 8       │ 'auditoria'            │ 'user_agent'          │ 'text'                     │ 'text'                │ 'YES'       │ null                              │ 9                │
+│ 9       │ 'auditoria'            │ 'ocorrido_em'         │ 'timestamp with time zone' │ 'timestamptz'         │ 'NO'        │ 'now()'                           │ 10               │
+│ 10      │ 'aulas'                │ 'id_aula'             │ 'bigint'                   │ 'int8'                │ 'NO'        │ null                              │ 1                │
+│ 11      │ 'aulas'                │ 'id_turma'            │ 'bigint'                   │ 'int8'                │ 'NO'        │ null                              │ 2                │
+│ 12      │ 'aulas'                │ 'id_disciplina'       │ 'bigint'                   │ 'int8'                │ 'NO'        │ null                              │ 3                │
+│ 13      │ 'aulas'                │ 'id_formador'         │ 'bigint'                   │ 'int8'                │ 'NO'        │ null                              │ 4                │
+│ 14      │ 'aulas'                │ 'id_horario'          │ 'bigint'                   │ 'int8'                │ 'YES'       │ null                              │ 5                │
+│ 15      │ 'aulas'                │ 'data_aula'           │ 'date'                     │ 'date'                │ 'NO'        │ null                              │ 6                │
+│ 16      │ 'aulas'                │ 'hora_inicio'         │ 'time without time zone'   │ 'time'                │ 'NO'        │ null                              │ 7                │
+│ 17      │ 'aulas'                │ 'hora_fim'            │ 'time without time zone'   │ 'time'                │ 'NO'        │ null                              │ 8                │
+│ 18      │ 'aulas'                │ 'tolerancia_minutos'  │ 'integer'                  │ 'int4'                │ 'NO'        │ '0'                               │ 9                │
+│ 19      │ 'aulas'                │ 'estado'              │ 'USER-DEFINED'             │ 'estado_aula'         │ 'NO'        │ "'AGENDADA'::estado_aula"         │ 10               │
+│ 20      │ 'aulas'                │ 'observacao'          │ 'text'                     │ 'text'                │ 'YES'       │ null                              │ 11               │
+│ 21      │ 'aulas'                │ 'created_at'          │ 'timestamp with time zone' │ 'timestamptz'         │ 'NO'        │ 'now()'                           │ 12               │
+│ 22      │ 'aulas'                │ 'updated_at'          │ 'timestamp with time zone' │ 'timestamptz'         │ 'NO'        │ 'now()'                           │ 13               │
+│ 23      │ 'codigos_qr'           │ 'id_codigo_qr'        │ 'uuid'                     │ 'uuid'                │ 'NO'        │ 'gen_random_uuid()'               │ 1                │
+│ 24      │ 'codigos_qr'           │ 'id_marcacao'         │ 'bigint'                   │ 'int8'                │ 'NO'        │ null                              │ 2                │
+│ 25      │ 'codigos_qr'           │ 'codigo_hash'         │ 'text'                     │ 'text'                │ 'NO'        │ null                              │ 3                │
+│ 26      │ 'codigos_qr'           │ 'tipo'                │ 'USER-DEFINED'             │ 'tipo_codigo_qr'      │ 'NO'        │ "'PRESENCA'::tipo_codigo_qr"      │ 4                │
+│ 27      │ 'codigos_qr'           │ 'criado_em'           │ 'timestamp with time zone' │ 'timestamptz'         │ 'NO'        │ 'now()'                           │ 5                │
+│ 28      │ 'codigos_qr'           │ 'expira_em'           │ 'timestamp with time zone' │ 'timestamptz'         │ 'NO'        │ null                              │ 6                │
+│ 29      │ 'codigos_qr'           │ 'revogado_em'         │ 'timestamp with time zone' │ 'timestamptz'         │ 'YES'       │ null                              │ 7                │
+│ 30      │ 'correcoes_presenca'   │ 'id_correcao'         │ 'bigint'                   │ 'int8'                │ 'NO'        │ null                              │ 1                │
+│ 31      │ 'correcoes_presenca'   │ 'id_presenca'         │ 'bigint'                   │ 'int8'                │ 'NO'        │ null                              │ 2                │
+│ 32      │ 'correcoes_presenca'   │ 'id_administrador'    │ 'bigint'                   │ 'int8'                │ 'NO'        │ null                              │ 3                │
+│ 33      │ 'correcoes_presenca'   │ 'estado_anterior'     │ 'USER-DEFINED'             │ 'estado_presenca'     │ 'NO'        │ null                              │ 4                │
+│ 34      │ 'correcoes_presenca'   │ 'estado_novo'         │ 'USER-DEFINED'             │ 'estado_presenca'     │ 'NO'        │ null                              │ 5                │
+│ 35      │ 'correcoes_presenca'   │ 'motivo'              │ 'text'                     │ 'text'                │ 'NO'        │ null                              │ 6                │
+│ 36      │ 'correcoes_presenca'   │ 'corrigida_em'        │ 'timestamp with time zone' │ 'timestamptz'         │ 'NO'        │ 'now()'                           │ 7                │
+│ 37      │ 'cursos'               │ 'id_curso'            │ 'bigint'                   │ 'int8'                │ 'NO'        │ null                              │ 1                │
+│ 38      │ 'cursos'               │ 'nome'                │ 'character varying'        │ 'varchar'             │ 'NO'        │ null                              │ 2                │
+│ 39      │ 'cursos'               │ 'descricao'           │ 'text'                     │ 'text'                │ 'YES'       │ null                              │ 3                │
+│ 40      │ 'cursos'               │ 'duracao_meses'       │ 'integer'                  │ 'int4'                │ 'YES'       │ null                              │ 4                │
+│ 41      │ 'cursos'               │ 'estado'              │ 'USER-DEFINED'             │ 'estado_registo'      │ 'NO'        │ "'ATIVO'::estado_registo"         │ 5                │
+│ 42      │ 'cursos'               │ 'created_at'          │ 'timestamp with time zone' │ 'timestamptz'         │ 'NO'        │ 'now()'                           │ 6                │
+│ 43      │ 'cursos'               │ 'updated_at'          │ 'timestamp with time zone' │ 'timestamptz'         │ 'NO'        │ 'now()'                           │ 7                │
+│ 44      │ 'disciplinas'          │ 'id_disciplina'       │ 'bigint'                   │ 'int8'                │ 'NO'        │ null                              │ 1                │
+│ 45      │ 'disciplinas'          │ 'id_curso'            │ 'bigint'                   │ 'int8'                │ 'NO'        │ null                              │ 2                │
+│ 46      │ 'disciplinas'          │ 'nome'                │ 'character varying'        │ 'varchar'             │ 'NO'        │ null                              │ 3                │
+│ 47      │ 'disciplinas'          │ 'carga_horaria'       │ 'integer'                  │ 'int4'                │ 'YES'       │ null                              │ 4                │
+│ 48      │ 'disciplinas'          │ 'descricao'           │ 'text'                     │ 'text'                │ 'YES'       │ null                              │ 5                │
+│ 49      │ 'disciplinas'          │ 'created_at'          │ 'timestamp with time zone' │ 'timestamptz'         │ 'NO'        │ 'now()'                           │ 6                │
+│ 50      │ 'disciplinas'          │ 'updated_at'          │ 'timestamp with time zone' │ 'timestamptz'         │ 'NO'        │ 'now()'                           │ 7                │
+│ 51      │ 'faltas'               │ 'id_falta'            │ 'bigint'                   │ 'int8'                │ 'NO'        │ null                              │ 1                │
+│ 52      │ 'faltas'               │ 'id_presenca'         │ 'bigint'                   │ 'int8'                │ 'NO'        │ null                              │ 2                │
+│ 53      │ 'faltas'               │ 'motivo'              │ 'text'                     │ 'text'                │ 'YES'       │ null                              │ 3                │
+│ 54      │ 'faltas'               │ 'justificada'         │ 'boolean'                  │ 'bool'                │ 'NO'        │ 'false'                           │ 4                │
+│ 55      │ 'faltas'               │ 'data_justificacao'   │ 'timestamp with time zone' │ 'timestamptz'         │ 'YES'       │ null                              │ 5                │
+│ 56      │ 'faltas'               │ 'estado_justificacao' │ 'USER-DEFINED'             │ 'estado_justificacao' │ 'NO'        │ "'PENDENTE'::estado_justificacao" │ 6                │
+│ 57      │ 'faltas'               │ 'analisada_por'       │ 'bigint'                   │ 'int8'                │ 'YES'       │ null                              │ 7                │
+│ 58      │ 'faltas'               │ 'analisada_em'        │ 'timestamp with time zone' │ 'timestamptz'         │ 'YES'       │ null                              │ 8                │
+│ 59      │ 'faltas'               │ 'observacao_analise'  │ 'text'                     │ 'text'                │ 'YES'       │ null                              │ 9                │
+│ 60      │ 'faltas'               │ 'created_at'          │ 'timestamp with time zone' │ 'timestamptz'         │ 'NO'        │ 'now()'                           │ 10               │
+│ 61      │ 'faltas'               │ 'updated_at'          │ 'timestamp with time zone' │ 'timestamptz'         │ 'NO'        │ 'now()'                           │ 11               │
+│ 62      │ 'formador_disciplinas' │ 'id_formador'         │ 'bigint'                   │ 'int8'                │ 'NO'        │ null                              │ 1                │
+│ 63      │ 'formador_disciplinas' │ 'id_disciplina'       │ 'bigint'                   │ 'int8'                │ 'NO'        │ null                              │ 2                │
+│ 64      │ 'formadores'           │ 'id_formador'         │ 'bigint'                   │ 'int8'                │ 'NO'        │ null                              │ 1                │
+│ 65      │ 'formadores'           │ 'id_utilizador'       │ 'bigint'                   │ 'int8'                │ 'NO'        │ null                              │ 2                │
+│ 66      │ 'formadores'           │ 'numero_funcionario'  │ 'character varying'        │ 'varchar'             │ 'YES'       │ null                              │ 3                │
+│ 67      │ 'formadores'           │ 'especialidade'       │ 'character varying'        │ 'varchar'             │ 'YES'       │ null                              │ 4                │
+│ 68      │ 'formadores'           │ 'created_at'          │ 'timestamp with time zone' │ 'timestamptz'         │ 'NO'        │ 'now()'                           │ 5                │
+│ 69      │ 'formandos'            │ 'id_formando'         │ 'bigint'                   │ 'int8'                │ 'NO'        │ null                              │ 1                │
+│ 70      │ 'formandos'            │ 'id_utilizador'       │ 'bigint'                   │ 'int8'                │ 'NO'        │ null                              │ 2                │
+│ 71      │ 'formandos'            │ 'numero_processo'     │ 'character varying'        │ 'varchar'             │ 'NO'        │ null                              │ 3                │
+│ 72      │ 'formandos'            │ 'data_nascimento'     │ 'date'                     │ 'date'                │ 'YES'       │ null                              │ 4                │
+│ 73      │ 'formandos'            │ 'created_at'          │ 'timestamp with time zone' │ 'timestamptz'         │ 'NO'        │ 'now()'                           │ 5                │
+│ 74      │ 'historico_presencas'  │ 'id_historico'        │ 'bigint'                   │ 'int8'                │ 'NO'        │ null                              │ 1                │
+│ 75      │ 'historico_presencas'  │ 'id_presenca'         │ 'bigint'                   │ 'int8'                │ 'NO'        │ null                              │ 2                │
+│ 76      │ 'historico_presencas'  │ 'estado_anterior'     │ 'USER-DEFINED'             │ 'estado_presenca'     │ 'YES'       │ null                              │ 3                │
+│ 77      │ 'historico_presencas'  │ 'estado_novo'         │ 'USER-DEFINED'             │ 'estado_presenca'     │ 'NO'        │ null                              │ 4                │
+│ 78      │ 'historico_presencas'  │ 'alterado_por'        │ 'bigint'                   │ 'int8'                │ 'YES'       │ null                              │ 5                │
+│ 79      │ 'historico_presencas'  │ 'motivo'              │ 'text'                     │ 'text'                │ 'YES'       │ null                              │ 6                │
+│ 80      │ 'historico_presencas'  │ 'alterado_em'         │ 'timestamp with time zone' │ 'timestamptz'         │ 'NO'        │ 'now()'                           │ 7                │
+│ 81      │ 'horarios'             │ 'id_horario'          │ 'bigint'                   │ 'int8'                │ 'NO'        │ null                              │ 1                │
+│ 82      │ 'horarios'             │ 'id_turma'            │ 'bigint'                   │ 'int8'                │ 'NO'        │ null                              │ 2                │
+│ 83      │ 'horarios'             │ 'id_disciplina'       │ 'bigint'                   │ 'int8'                │ 'NO'        │ null                              │ 3                │
+│ 84      │ 'horarios'             │ 'id_formador'         │ 'bigint'                   │ 'int8'                │ 'NO'        │ null                              │ 4                │
+│ 85      │ 'horarios'             │ 'dia_semana'          │ 'smallint'                 │ 'int2'                │ 'NO'        │ null                              │ 5                │
+│ 86      │ 'horarios'             │ 'hora_inicio'         │ 'time without time zone'   │ 'time'                │ 'NO'        │ null                              │ 6                │
+│ 87      │ 'horarios'             │ 'hora_fim'            │ 'time without time zone'   │ 'time'                │ 'NO'        │ null                              │ 7                │
+│ 88      │ 'horarios'             │ 'sala'                │ 'character varying'        │ 'varchar'             │ 'YES'       │ null                              │ 8                │
+│ 89      │ 'horarios'             │ 'data_inicio'         │ 'date'                     │ 'date'                │ 'YES'       │ null                              │ 9                │
+│ 90      │ 'horarios'             │ 'data_fim'            │ 'date'                     │ 'date'                │ 'YES'       │ null                              │ 10               │
+│ 91      │ 'horarios'             │ 'estado'              │ 'USER-DEFINED'             │ 'estado_registo'      │ 'NO'        │ "'ATIVO'::estado_registo"         │ 11               │
+│ 92      │ 'horarios'             │ 'created_at'          │ 'timestamp with time zone' │ 'timestamptz'         │ 'NO'        │ 'now()'                           │ 12               │
+│ 93      │ 'marcacoes'            │ 'id_marcacao'         │ 'bigint'                   │ 'int8'                │ 'NO'        │ null                              │ 1                │
+│ 94      │ 'marcacoes'            │ 'id_aula'             │ 'bigint'                   │ 'int8'                │ 'NO'        │ null                              │ 2                │
+│ 95      │ 'marcacoes'            │ 'aberta_por'          │ 'bigint'                   │ 'int8'                │ 'NO'        │ null                              │ 3                │
+│ 96      │ 'marcacoes'            │ 'estado'              │ 'USER-DEFINED'             │ 'estado_marcacao'     │ 'NO'        │ "'ABERTA'::estado_marcacao"       │ 4                │
+│ 97      │ 'marcacoes'            │ 'aberta_em'           │ 'timestamp with time zone' │ 'timestamptz'         │ 'NO'        │ 'now()'                           │ 5                │
+│ 98      │ 'marcacoes'            │ 'encerrada_em'        │ 'timestamp with time zone' │ 'timestamptz'         │ 'YES'       │ null                              │ 6                │
+│ 99      │ 'marcacoes'            │ 'encerrada_por'       │ 'bigint'                   │ 'int8'                │ 'YES'       │ null                              │ 7                │
+│ 100     │ 'matriculas'           │ 'id_matricula'        │ 'bigint'                   │ 'int8'                │ 'NO'        │ null                              │ 1                │
+│ 101     │ 'matriculas'           │ 'id_formando'         │ 'bigint'                   │ 'int8'                │ 'NO'        │ null                              │ 2                │
+│ 102     │ 'matriculas'           │ 'id_turma'            │ 'bigint'                   │ 'int8'                │ 'NO'        │ null                              │ 3                │
+│ 103     │ 'matriculas'           │ 'data_matricula'      │ 'date'                     │ 'date'                │ 'NO'        │ 'CURRENT_DATE'                    │ 4                │
+│ 104     │ 'matriculas'           │ 'estado'              │ 'USER-DEFINED'             │ 'estado_matricula'    │ 'NO'        │ "'ATIVA'::estado_matricula"       │ 5                │
+│ 105     │ 'matriculas'           │ 'observacao'          │ 'text'                     │ 'text'                │ 'YES'       │ null                              │ 6                │
+│ 106     │ 'matriculas'           │ 'created_at'          │ 'timestamp with time zone' │ 'timestamptz'         │ 'NO'        │ 'now()'                           │ 7                │
+│ 107     │ 'matriculas'           │ 'updated_at'          │ 'timestamp with time zone' │ 'timestamptz'         │ 'NO'        │ 'now()'                           │ 8                │
+│ 108     │ 'perfil_permissoes'    │ 'id_perfil'           │ 'bigint'                   │ 'int8'                │ 'NO'        │ null                              │ 1                │
+│ 109     │ 'perfil_permissoes'    │ 'id_permissao'        │ 'bigint'                   │ 'int8'                │ 'NO'        │ null                              │ 2                │
+│ 110     │ 'perfis'               │ 'id_perfil'           │ 'bigint'                   │ 'int8'                │ 'NO'        │ null                              │ 1                │
+│ 111     │ 'perfis'               │ 'nome'                │ 'character varying'        │ 'varchar'             │ 'NO'        │ null                              │ 2                │
+│ 112     │ 'perfis'               │ 'descricao'           │ 'text'                     │ 'text'                │ 'YES'       │ null                              │ 3                │
+│ 113     │ 'perfis'               │ 'created_at'          │ 'timestamp with time zone' │ 'timestamptz'         │ 'NO'        │ 'now()'                           │ 4                │
+│ 114     │ 'perfis'               │ 'updated_at'          │ 'timestamp with time zone' │ 'timestamptz'         │ 'NO'        │ 'now()'                           │ 5                │
+│ 115     │ 'permissoes'           │ 'id_permissao'        │ 'bigint'                   │ 'int8'                │ 'NO'        │ null                              │ 1                │
+│ 116     │ 'permissoes'           │ 'codigo'              │ 'character varying'        │ 'varchar'             │ 'NO'        │ null                              │ 2                │
+│ 117     │ 'permissoes'           │ 'descricao'           │ 'text'                     │ 'text'                │ 'NO'        │ null                              │ 3                │
+│ 118     │ 'permissoes'           │ 'created_at'          │ 'timestamp with time zone' │ 'timestamptz'         │ 'NO'        │ 'now()'                           │ 4                │
+│ 119     │ 'presencas'            │ 'id_presenca'         │ 'bigint'                   │ 'int8'                │ 'NO'        │ null                              │ 1                │
+│ 120     │ 'presencas'            │ 'id_aula'             │ 'bigint'                   │ 'int8'                │ 'NO'        │ null                              │ 2                │
+│ 121     │ 'presencas'            │ 'id_utilizador'       │ 'bigint'                   │ 'int8'                │ 'NO'        │ null                              │ 3                │
+│ 122     │ 'presencas'            │ 'estado'              │ 'USER-DEFINED'             │ 'estado_presenca'     │ 'NO'        │ null                              │ 4                │
+│ 123     │ 'presencas'            │ 'registada_em'        │ 'timestamp with time zone' │ 'timestamptz'         │ 'NO'        │ 'now()'                           │ 5                │
+│ 124     │ 'presencas'            │ 'metodo'              │ 'character varying'        │ 'varchar'             │ 'NO'        │ "'QR'::character varying"         │ 6                │
+│ 125     │ 'presencas'            │ 'observacao'          │ 'text'                     │ 'text'                │ 'YES'       │ null                              │ 7                │
+│ 126     │ 'presencas'            │ 'created_at'          │ 'timestamp with time zone' │ 'timestamptz'         │ 'NO'        │ 'now()'                           │ 8                │
+│ 127     │ 'presencas'            │ 'updated_at'          │ 'timestamp with time zone' │ 'timestamptz'         │ 'NO'        │ 'now()'                           │ 9                │
+│ 128     │ 'sessoes'              │ 'id_sessao'           │ 'uuid'                     │ 'uuid'                │ 'NO'        │ 'gen_random_uuid()'               │ 1                │
+│ 129     │ 'sessoes'              │ 'id_utilizador'       │ 'bigint'                   │ 'int8'                │ 'NO'        │ null                              │ 2                │
+│ 130     │ 'sessoes'              │ 'refresh_token_hash'  │ 'text'                     │ 'text'                │ 'NO'        │ null                              │ 3                │
+│ 131     │ 'sessoes'              │ 'ip_address'          │ 'inet'                     │ 'inet'                │ 'YES'       │ null                              │ 4                │
+│ 132     │ 'sessoes'              │ 'user_agent'          │ 'text'                     │ 'text'                │ 'YES'       │ null                              │ 5                │
+│ 133     │ 'sessoes'              │ 'expira_em'           │ 'timestamp with time zone' │ 'timestamptz'         │ 'NO'        │ null                              │ 6                │
+│ 134     │ 'sessoes'              │ 'revogada_em'         │ 'timestamp with time zone' │ 'timestamptz'         │ 'YES'       │ null                              │ 7                │
+│ 135     │ 'sessoes'              │ 'created_at'          │ 'timestamp with time zone' │ 'timestamptz'         │ 'NO'        │ 'now()'                           │ 8                │
+│ 136     │ 'turmas'               │ 'id_turma'            │ 'bigint'                   │ 'int8'                │ 'NO'        │ null                              │ 1                │
+│ 137     │ 'turmas'               │ 'id_curso'            │ 'bigint'                   │ 'int8'                │ 'NO'        │ null                              │ 2                │
+│ 138     │ 'turmas'               │ 'codigo'              │ 'character varying'        │ 'varchar'             │ 'NO'        │ null                              │ 3                │
+│ 139     │ 'turmas'               │ 'ano'                 │ 'integer'                  │ 'int4'                │ 'NO'        │ null                              │ 4                │
+│ 140     │ 'turmas'               │ 'turno'               │ 'character varying'        │ 'varchar'             │ 'YES'       │ null                              │ 5                │
+│ 141     │ 'turmas'               │ 'data_inicio'         │ 'date'                     │ 'date'                │ 'YES'       │ null                              │ 6                │
+│ 142     │ 'turmas'               │ 'data_fim'            │ 'date'                     │ 'date'                │ 'YES'       │ null                              │ 7                │
+│ 143     │ 'turmas'               │ 'estado'              │ 'USER-DEFINED'             │ 'estado_registo'      │ 'NO'        │ "'ATIVO'::estado_registo"         │ 8                │
+│ 144     │ 'turmas'               │ 'created_at'          │ 'timestamp with time zone' │ 'timestamptz'         │ 'NO'        │ 'now()'                           │ 9                │
+│ 145     │ 'turmas'               │ 'updated_at'          │ 'timestamp with time zone' │ 'timestamptz'         │ 'NO'        │ 'now()'                           │ 10               │
+│ 146     │ 'utilizadores'         │ 'id_utilizador'       │ 'bigint'                   │ 'int8'                │ 'NO'        │ null                              │ 1                │
+│ 147     │ 'utilizadores'         │ 'id_perfil'           │ 'bigint'                   │ 'int8'                │ 'NO'        │ null                              │ 2                │
+│ 148     │ 'utilizadores'         │ 'nome'                │ 'character varying'        │ 'varchar'             │ 'NO'        │ null                              │ 3                │
+│ 149     │ 'utilizadores'         │ 'email'               │ 'character varying'        │ 'varchar'             │ 'NO'        │ null                              │ 4                │
+│ 150     │ 'utilizadores'         │ 'password_hash'       │ 'text'                     │ 'text'                │ 'NO'        │ null                              │ 5                │
+│ 151     │ 'utilizadores'         │ 'telefone'            │ 'character varying'        │ 'varchar'             │ 'YES'       │ null                              │ 6                │
+│ 152     │ 'utilizadores'         │ 'estado'              │ 'USER-DEFINED'             │ 'estado_utilizador'   │ 'NO'        │ "'ATIVO'::estado_utilizador"      │ 7                │
+│ 153     │ 'utilizadores'         │ 'ultimo_acesso'       │ 'timestamp with time zone' │ 'timestamptz'         │ 'YES'       │ null                              │ 8                │
+│ 154     │ 'utilizadores'         │ 'created_at'          │ 'timestamp with time zone' │ 'timestamptz'         │ 'NO'        │ 'now()'                           │ 9                │
+│ 155     │ 'utilizadores'         │ 'updated_at'          │ 'timestamp with time zone' │ 'timestamptz'         │ 'NO'        │ 'now()'                           │ 10               │
+└─────────┴────────────────────────┴───────────────────────┴────────────────────────────┴───────────────────────┴─────────────┴───────────────────────────────────┴──────────────────┘
+========== CHAVES PRIMÁRIAS E ESTRANGEIRAS ==========
+┌─────────┬────────────────────────┬────────────────────────────────────────────┬─────────────────┬──────────────────────┬────────────────────────┬───────────────────────┬─────────────┬─────────────┐
+│ (index) │ table_name             │ constraint_name                            │ constraint_type │ column_name          │ foreign_table          │ foreign_column        │ update_rule │ delete_rule │
+├─────────┼────────────────────────┼────────────────────────────────────────────┼─────────────────┼──────────────────────┼────────────────────────┼───────────────────────┼─────────────┼─────────────┤
+│ 0       │ 'auditoria'            │ '2200_18098_10_not_null'                   │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 1       │ 'auditoria'            │ '2200_18098_1_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 2       │ 'auditoria'            │ '2200_18098_3_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 3       │ 'auditoria'            │ '2200_18098_4_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 4       │ 'auditoria'            │ 'auditoria_id_utilizador_fkey'             │ 'FOREIGN KEY'   │ 'id_utilizador'      │ 'utilizadores'         │ 'id_utilizador'       │ 'NO ACTION' │ 'SET NULL'  │
+│ 5       │ 'auditoria'            │ 'auditoria_pkey'                           │ 'PRIMARY KEY'   │ 'id_auditoria'       │ 'auditoria'            │ 'id_auditoria'        │ null        │ null        │
+│ 6       │ 'aulas'                │ '2200_17930_10_not_null'                   │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 7       │ 'aulas'                │ '2200_17930_12_not_null'                   │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 8       │ 'aulas'                │ '2200_17930_13_not_null'                   │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 9       │ 'aulas'                │ '2200_17930_1_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 10      │ 'aulas'                │ '2200_17930_2_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 11      │ 'aulas'                │ '2200_17930_3_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 12      │ 'aulas'                │ '2200_17930_4_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 13      │ 'aulas'                │ '2200_17930_6_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 14      │ 'aulas'                │ '2200_17930_7_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 15      │ 'aulas'                │ '2200_17930_8_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 16      │ 'aulas'                │ '2200_17930_9_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 17      │ 'aulas'                │ 'aulas_check'                              │ 'CHECK'         │ null                 │ 'aulas'                │ 'hora_inicio'         │ null        │ null        │
+│ 18      │ 'aulas'                │ 'aulas_check'                              │ 'CHECK'         │ null                 │ 'aulas'                │ 'hora_fim'            │ null        │ null        │
+│ 19      │ 'aulas'                │ 'aulas_id_disciplina_fkey'                 │ 'FOREIGN KEY'   │ 'id_disciplina'      │ 'disciplinas'          │ 'id_disciplina'       │ 'NO ACTION' │ 'RESTRICT'  │
+│ 20      │ 'aulas'                │ 'aulas_id_formador_fkey'                   │ 'FOREIGN KEY'   │ 'id_formador'        │ 'formadores'           │ 'id_formador'         │ 'NO ACTION' │ 'RESTRICT'  │
+│ 21      │ 'aulas'                │ 'aulas_id_horario_fkey'                    │ 'FOREIGN KEY'   │ 'id_horario'         │ 'horarios'             │ 'id_horario'          │ 'NO ACTION' │ 'SET NULL'  │
+│ 22      │ 'aulas'                │ 'aulas_id_turma_fkey'                      │ 'FOREIGN KEY'   │ 'id_turma'           │ 'turmas'               │ 'id_turma'            │ 'NO ACTION' │ 'RESTRICT'  │
+│ 23      │ 'aulas'                │ 'aulas_pkey'                               │ 'PRIMARY KEY'   │ 'id_aula'            │ 'aulas'                │ 'id_aula'             │ null        │ null        │
+│ 24      │ 'aulas'                │ 'aulas_tolerancia_minutos_check'           │ 'CHECK'         │ null                 │ 'aulas'                │ 'tolerancia_minutos'  │ null        │ null        │
+│ 25      │ 'codigos_qr'           │ '2200_17989_1_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 26      │ 'codigos_qr'           │ '2200_17989_2_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 27      │ 'codigos_qr'           │ '2200_17989_3_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 28      │ 'codigos_qr'           │ '2200_17989_4_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 29      │ 'codigos_qr'           │ '2200_17989_5_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 30      │ 'codigos_qr'           │ '2200_17989_6_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 31      │ 'codigos_qr'           │ 'codigos_qr_check'                         │ 'CHECK'         │ null                 │ 'codigos_qr'           │ 'expira_em'           │ null        │ null        │
+│ 32      │ 'codigos_qr'           │ 'codigos_qr_check'                         │ 'CHECK'         │ null                 │ 'codigos_qr'           │ 'criado_em'           │ null        │ null        │
+│ 33      │ 'codigos_qr'           │ 'codigos_qr_codigo_hash_key'               │ 'UNIQUE'        │ 'codigo_hash'        │ 'codigos_qr'           │ 'codigo_hash'         │ null        │ null        │
+│ 34      │ 'codigos_qr'           │ 'codigos_qr_id_marcacao_fkey'              │ 'FOREIGN KEY'   │ 'id_marcacao'        │ 'marcacoes'            │ 'id_marcacao'         │ 'NO ACTION' │ 'CASCADE'   │
+│ 35      │ 'codigos_qr'           │ 'codigos_qr_pkey'                          │ 'PRIMARY KEY'   │ 'id_codigo_qr'       │ 'codigos_qr'           │ 'id_codigo_qr'        │ null        │ null        │
+│ 36      │ 'correcoes_presenca'   │ '2200_18059_1_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 37      │ 'correcoes_presenca'   │ '2200_18059_2_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 38      │ 'correcoes_presenca'   │ '2200_18059_3_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 39      │ 'correcoes_presenca'   │ '2200_18059_4_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 40      │ 'correcoes_presenca'   │ '2200_18059_5_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 41      │ 'correcoes_presenca'   │ '2200_18059_6_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 42      │ 'correcoes_presenca'   │ '2200_18059_7_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 43      │ 'correcoes_presenca'   │ 'correcoes_presenca_id_administrador_fkey' │ 'FOREIGN KEY'   │ 'id_administrador'   │ 'utilizadores'         │ 'id_utilizador'       │ 'NO ACTION' │ 'RESTRICT'  │
+│ 44      │ 'correcoes_presenca'   │ 'correcoes_presenca_id_presenca_fkey'      │ 'FOREIGN KEY'   │ 'id_presenca'        │ 'presencas'            │ 'id_presenca'         │ 'NO ACTION' │ 'RESTRICT'  │
+│ 45      │ 'correcoes_presenca'   │ 'correcoes_presenca_motivo_check'          │ 'CHECK'         │ null                 │ 'correcoes_presenca'   │ 'motivo'              │ null        │ null        │
+│ 46      │ 'correcoes_presenca'   │ 'correcoes_presenca_pkey'                  │ 'PRIMARY KEY'   │ 'id_correcao'        │ 'correcoes_presenca'   │ 'id_correcao'         │ null        │ null        │
+│ 47      │ 'cursos'               │ '2200_17817_1_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 48      │ 'cursos'               │ '2200_17817_2_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 49      │ 'cursos'               │ '2200_17817_5_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 50      │ 'cursos'               │ '2200_17817_6_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 51      │ 'cursos'               │ '2200_17817_7_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 52      │ 'cursos'               │ 'cursos_duracao_meses_check'               │ 'CHECK'         │ null                 │ 'cursos'               │ 'duracao_meses'       │ null        │ null        │
+│ 53      │ 'cursos'               │ 'cursos_pkey'                              │ 'PRIMARY KEY'   │ 'id_curso'           │ 'cursos'               │ 'id_curso'            │ null        │ null        │
+│ 54      │ 'disciplinas'          │ '2200_17847_1_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 55      │ 'disciplinas'          │ '2200_17847_2_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 56      │ 'disciplinas'          │ '2200_17847_3_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 57      │ 'disciplinas'          │ '2200_17847_6_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 58      │ 'disciplinas'          │ '2200_17847_7_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 59      │ 'disciplinas'          │ 'disciplinas_carga_horaria_check'          │ 'CHECK'         │ null                 │ 'disciplinas'          │ 'carga_horaria'       │ null        │ null        │
+│ 60      │ 'disciplinas'          │ 'disciplinas_id_curso_fkey'                │ 'FOREIGN KEY'   │ 'id_curso'           │ 'cursos'               │ 'id_curso'            │ 'NO ACTION' │ 'RESTRICT'  │
+│ 61      │ 'disciplinas'          │ 'disciplinas_id_curso_nome_key'            │ 'UNIQUE'        │ 'nome'               │ 'disciplinas'          │ 'id_curso'            │ null        │ null        │
+│ 62      │ 'disciplinas'          │ 'disciplinas_id_curso_nome_key'            │ 'UNIQUE'        │ 'nome'               │ 'disciplinas'          │ 'nome'                │ null        │ null        │
+│ 63      │ 'disciplinas'          │ 'disciplinas_id_curso_nome_key'            │ 'UNIQUE'        │ 'id_curso'           │ 'disciplinas'          │ 'nome'                │ null        │ null        │
+│ 64      │ 'disciplinas'          │ 'disciplinas_id_curso_nome_key'            │ 'UNIQUE'        │ 'id_curso'           │ 'disciplinas'          │ 'id_curso'            │ null        │ null        │
+│ 65      │ 'disciplinas'          │ 'disciplinas_pkey'                         │ 'PRIMARY KEY'   │ 'id_disciplina'      │ 'disciplinas'          │ 'id_disciplina'       │ null        │ null        │
+│ 66      │ 'faltas'               │ '2200_18033_10_not_null'                   │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 67      │ 'faltas'               │ '2200_18033_11_not_null'                   │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 68      │ 'faltas'               │ '2200_18033_1_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 69      │ 'faltas'               │ '2200_18033_2_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 70      │ 'faltas'               │ '2200_18033_4_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 71      │ 'faltas'               │ '2200_18033_6_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 72      │ 'faltas'               │ 'faltas_analisada_por_fkey'                │ 'FOREIGN KEY'   │ 'analisada_por'      │ 'utilizadores'         │ 'id_utilizador'       │ 'NO ACTION' │ 'RESTRICT'  │
+│ 73      │ 'faltas'               │ 'faltas_check'                             │ 'CHECK'         │ null                 │ 'faltas'               │ 'justificada'         │ null        │ null        │
+│ 74      │ 'faltas'               │ 'faltas_check'                             │ 'CHECK'         │ null                 │ 'faltas'               │ 'data_justificacao'   │ null        │ null        │
+│ 75      │ 'faltas'               │ 'faltas_check'                             │ 'CHECK'         │ null                 │ 'faltas'               │ 'motivo'              │ null        │ null        │
+│ 76      │ 'faltas'               │ 'faltas_check1'                            │ 'CHECK'         │ null                 │ 'faltas'               │ 'estado_justificacao' │ null        │ null        │
+│ 77      │ 'faltas'               │ 'faltas_check1'                            │ 'CHECK'         │ null                 │ 'faltas'               │ 'analisada_em'        │ null        │ null        │
+│ 78      │ 'faltas'               │ 'faltas_check1'                            │ 'CHECK'         │ null                 │ 'faltas'               │ 'analisada_por'       │ null        │ null        │
+│ 79      │ 'faltas'               │ 'faltas_id_presenca_fkey'                  │ 'FOREIGN KEY'   │ 'id_presenca'        │ 'presencas'            │ 'id_presenca'         │ 'NO ACTION' │ 'RESTRICT'  │
+│ 80      │ 'faltas'               │ 'faltas_id_presenca_key'                   │ 'UNIQUE'        │ 'id_presenca'        │ 'faltas'               │ 'id_presenca'         │ null        │ null        │
+│ 81      │ 'faltas'               │ 'faltas_pkey'                              │ 'PRIMARY KEY'   │ 'id_falta'           │ 'faltas'               │ 'id_falta'            │ null        │ null        │
+│ 82      │ 'formador_disciplinas' │ '2200_17864_1_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 83      │ 'formador_disciplinas' │ '2200_17864_2_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 84      │ 'formador_disciplinas' │ 'formador_disciplinas_id_disciplina_fkey'  │ 'FOREIGN KEY'   │ 'id_disciplina'      │ 'disciplinas'          │ 'id_disciplina'       │ 'NO ACTION' │ 'RESTRICT'  │
+│ 85      │ 'formador_disciplinas' │ 'formador_disciplinas_id_formador_fkey'    │ 'FOREIGN KEY'   │ 'id_formador'        │ 'formadores'           │ 'id_formador'         │ 'NO ACTION' │ 'RESTRICT'  │
+│ 86      │ 'formador_disciplinas' │ 'formador_disciplinas_pkey'                │ 'PRIMARY KEY'   │ 'id_disciplina'      │ 'formador_disciplinas' │ 'id_disciplina'       │ null        │ null        │
+│ 87      │ 'formador_disciplinas' │ 'formador_disciplinas_pkey'                │ 'PRIMARY KEY'   │ 'id_disciplina'      │ 'formador_disciplinas' │ 'id_formador'         │ null        │ null        │
+│ 88      │ 'formador_disciplinas' │ 'formador_disciplinas_pkey'                │ 'PRIMARY KEY'   │ 'id_formador'        │ 'formador_disciplinas' │ 'id_disciplina'       │ null        │ null        │
+│ 89      │ 'formador_disciplinas' │ 'formador_disciplinas_pkey'                │ 'PRIMARY KEY'   │ 'id_formador'        │ 'formador_disciplinas' │ 'id_formador'         │ null        │ null        │
+│ 90      │ 'formadores'           │ '2200_17785_1_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 91      │ 'formadores'           │ '2200_17785_2_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 92      │ 'formadores'           │ '2200_17785_5_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 93      │ 'formadores'           │ 'formadores_id_utilizador_fkey'            │ 'FOREIGN KEY'   │ 'id_utilizador'      │ 'utilizadores'         │ 'id_utilizador'       │ 'NO ACTION' │ 'RESTRICT'  │
+│ 94      │ 'formadores'           │ 'formadores_id_utilizador_key'             │ 'UNIQUE'        │ 'id_utilizador'      │ 'formadores'           │ 'id_utilizador'       │ null        │ null        │
+│ 95      │ 'formadores'           │ 'formadores_numero_funcionario_key'        │ 'UNIQUE'        │ 'numero_funcionario' │ 'formadores'           │ 'numero_funcionario'  │ null        │ null        │
+│ 96      │ 'formadores'           │ 'formadores_pkey'                          │ 'PRIMARY KEY'   │ 'id_formador'        │ 'formadores'           │ 'id_formador'         │ null        │ null        │
+│ 97      │ 'formandos'            │ '2200_17801_1_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 98      │ 'formandos'            │ '2200_17801_2_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 99      │ 'formandos'            │ '2200_17801_3_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 100     │ 'formandos'            │ '2200_17801_5_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 101     │ 'formandos'            │ 'formandos_id_utilizador_fkey'             │ 'FOREIGN KEY'   │ 'id_utilizador'      │ 'utilizadores'         │ 'id_utilizador'       │ 'NO ACTION' │ 'RESTRICT'  │
+│ 102     │ 'formandos'            │ 'formandos_id_utilizador_key'              │ 'UNIQUE'        │ 'id_utilizador'      │ 'formandos'            │ 'id_utilizador'       │ null        │ null        │
+│ 103     │ 'formandos'            │ 'formandos_numero_processo_key'            │ 'UNIQUE'        │ 'numero_processo'    │ 'formandos'            │ 'numero_processo'     │ null        │ null        │
+│ 104     │ 'formandos'            │ 'formandos_pkey'                           │ 'PRIMARY KEY'   │ 'id_formando'        │ 'formandos'            │ 'id_formando'         │ null        │ null        │
+│ 105     │ 'historico_presencas'  │ '2200_18079_1_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 106     │ 'historico_presencas'  │ '2200_18079_2_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 107     │ 'historico_presencas'  │ '2200_18079_4_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 108     │ 'historico_presencas'  │ '2200_18079_7_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 109     │ 'historico_presencas'  │ 'historico_presencas_alterado_por_fkey'    │ 'FOREIGN KEY'   │ 'alterado_por'       │ 'utilizadores'         │ 'id_utilizador'       │ 'NO ACTION' │ 'RESTRICT'  │
+│ 110     │ 'historico_presencas'  │ 'historico_presencas_id_presenca_fkey'     │ 'FOREIGN KEY'   │ 'id_presenca'        │ 'presencas'            │ 'id_presenca'         │ 'NO ACTION' │ 'RESTRICT'  │
+│ 111     │ 'historico_presencas'  │ 'historico_presencas_pkey'                 │ 'PRIMARY KEY'   │ 'id_historico'       │ 'historico_presencas'  │ 'id_historico'        │ null        │ null        │
+│ 112     │ 'horarios'             │ '2200_17904_11_not_null'                   │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 113     │ 'horarios'             │ '2200_17904_12_not_null'                   │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 114     │ 'horarios'             │ '2200_17904_1_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 115     │ 'horarios'             │ '2200_17904_2_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 116     │ 'horarios'             │ '2200_17904_3_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 117     │ 'horarios'             │ '2200_17904_4_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 118     │ 'horarios'             │ '2200_17904_5_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 119     │ 'horarios'             │ '2200_17904_6_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 120     │ 'horarios'             │ '2200_17904_7_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 121     │ 'horarios'             │ 'horarios_check'                           │ 'CHECK'         │ null                 │ 'horarios'             │ 'hora_fim'            │ null        │ null        │
+│ 122     │ 'horarios'             │ 'horarios_check'                           │ 'CHECK'         │ null                 │ 'horarios'             │ 'hora_inicio'         │ null        │ null        │
+│ 123     │ 'horarios'             │ 'horarios_check1'                          │ 'CHECK'         │ null                 │ 'horarios'             │ 'data_inicio'         │ null        │ null        │
+│ 124     │ 'horarios'             │ 'horarios_check1'                          │ 'CHECK'         │ null                 │ 'horarios'             │ 'data_fim'            │ null        │ null        │
+│ 125     │ 'horarios'             │ 'horarios_dia_semana_check'                │ 'CHECK'         │ null                 │ 'horarios'             │ 'dia_semana'          │ null        │ null        │
+│ 126     │ 'horarios'             │ 'horarios_id_disciplina_fkey'              │ 'FOREIGN KEY'   │ 'id_disciplina'      │ 'disciplinas'          │ 'id_disciplina'       │ 'NO ACTION' │ 'RESTRICT'  │
+│ 127     │ 'horarios'             │ 'horarios_id_formador_fkey'                │ 'FOREIGN KEY'   │ 'id_formador'        │ 'formadores'           │ 'id_formador'         │ 'NO ACTION' │ 'RESTRICT'  │
+│ 128     │ 'horarios'             │ 'horarios_id_turma_fkey'                   │ 'FOREIGN KEY'   │ 'id_turma'           │ 'turmas'               │ 'id_turma'            │ 'NO ACTION' │ 'RESTRICT'  │
+│ 129     │ 'horarios'             │ 'horarios_pkey'                            │ 'PRIMARY KEY'   │ 'id_horario'         │ 'horarios'             │ 'id_horario'          │ null        │ null        │
+│ 130     │ 'marcacoes'            │ '2200_17964_1_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 131     │ 'marcacoes'            │ '2200_17964_2_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 132     │ 'marcacoes'            │ '2200_17964_3_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 133     │ 'marcacoes'            │ '2200_17964_4_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 134     │ 'marcacoes'            │ '2200_17964_5_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 135     │ 'marcacoes'            │ 'marcacoes_aberta_por_fkey'                │ 'FOREIGN KEY'   │ 'aberta_por'         │ 'utilizadores'         │ 'id_utilizador'       │ 'NO ACTION' │ 'RESTRICT'  │
+│ 136     │ 'marcacoes'            │ 'marcacoes_check'                          │ 'CHECK'         │ null                 │ 'marcacoes'            │ 'estado'              │ null        │ null        │
+│ 137     │ 'marcacoes'            │ 'marcacoes_check'                          │ 'CHECK'         │ null                 │ 'marcacoes'            │ 'encerrada_em'        │ null        │ null        │
+│ 138     │ 'marcacoes'            │ 'marcacoes_encerrada_por_fkey'             │ 'FOREIGN KEY'   │ 'encerrada_por'      │ 'utilizadores'         │ 'id_utilizador'       │ 'NO ACTION' │ 'RESTRICT'  │
+│ 139     │ 'marcacoes'            │ 'marcacoes_id_aula_fkey'                   │ 'FOREIGN KEY'   │ 'id_aula'            │ 'aulas'                │ 'id_aula'             │ 'NO ACTION' │ 'RESTRICT'  │
+│ 140     │ 'marcacoes'            │ 'marcacoes_id_aula_key'                    │ 'UNIQUE'        │ 'id_aula'            │ 'marcacoes'            │ 'id_aula'             │ null        │ null        │
+│ 141     │ 'marcacoes'            │ 'marcacoes_pkey'                           │ 'PRIMARY KEY'   │ 'id_marcacao'        │ 'marcacoes'            │ 'id_marcacao'         │ null        │ null        │
+│ 142     │ 'matriculas'           │ '2200_17880_1_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 143     │ 'matriculas'           │ '2200_17880_2_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 144     │ 'matriculas'           │ '2200_17880_3_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 145     │ 'matriculas'           │ '2200_17880_4_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 146     │ 'matriculas'           │ '2200_17880_5_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 147     │ 'matriculas'           │ '2200_17880_7_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 148     │ 'matriculas'           │ '2200_17880_8_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 149     │ 'matriculas'           │ 'matriculas_id_formando_fkey'              │ 'FOREIGN KEY'   │ 'id_formando'        │ 'formandos'            │ 'id_formando'         │ 'NO ACTION' │ 'RESTRICT'  │
+│ 150     │ 'matriculas'           │ 'matriculas_id_formando_id_turma_key'      │ 'UNIQUE'        │ 'id_turma'           │ 'matriculas'           │ 'id_formando'         │ null        │ null        │
+│ 151     │ 'matriculas'           │ 'matriculas_id_formando_id_turma_key'      │ 'UNIQUE'        │ 'id_formando'        │ 'matriculas'           │ 'id_turma'            │ null        │ null        │
+│ 152     │ 'matriculas'           │ 'matriculas_id_formando_id_turma_key'      │ 'UNIQUE'        │ 'id_formando'        │ 'matriculas'           │ 'id_formando'         │ null        │ null        │
+│ 153     │ 'matriculas'           │ 'matriculas_id_formando_id_turma_key'      │ 'UNIQUE'        │ 'id_turma'           │ 'matriculas'           │ 'id_turma'            │ null        │ null        │
+│ 154     │ 'matriculas'           │ 'matriculas_id_turma_fkey'                 │ 'FOREIGN KEY'   │ 'id_turma'           │ 'turmas'               │ 'id_turma'            │ 'NO ACTION' │ 'RESTRICT'  │
+│ 155     │ 'matriculas'           │ 'matriculas_pkey'                          │ 'PRIMARY KEY'   │ 'id_matricula'       │ 'matriculas'           │ 'id_matricula'        │ null        │ null        │
+│ 156     │ 'perfil_permissoes'    │ '2200_17735_1_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 157     │ 'perfil_permissoes'    │ '2200_17735_2_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 158     │ 'perfil_permissoes'    │ 'perfil_permissoes_id_perfil_fkey'         │ 'FOREIGN KEY'   │ 'id_perfil'          │ 'perfis'               │ 'id_perfil'           │ 'NO ACTION' │ 'CASCADE'   │
+│ 159     │ 'perfil_permissoes'    │ 'perfil_permissoes_id_permissao_fkey'      │ 'FOREIGN KEY'   │ 'id_permissao'       │ 'permissoes'           │ 'id_permissao'        │ 'NO ACTION' │ 'CASCADE'   │
+│ 160     │ 'perfil_permissoes'    │ 'perfil_permissoes_pkey'                   │ 'PRIMARY KEY'   │ 'id_permissao'       │ 'perfil_permissoes'    │ 'id_permissao'        │ null        │ null        │
+│ 161     │ 'perfil_permissoes'    │ 'perfil_permissoes_pkey'                   │ 'PRIMARY KEY'   │ 'id_permissao'       │ 'perfil_permissoes'    │ 'id_perfil'           │ null        │ null        │
+│ 162     │ 'perfil_permissoes'    │ 'perfil_permissoes_pkey'                   │ 'PRIMARY KEY'   │ 'id_perfil'          │ 'perfil_permissoes'    │ 'id_permissao'        │ null        │ null        │
+│ 163     │ 'perfil_permissoes'    │ 'perfil_permissoes_pkey'                   │ 'PRIMARY KEY'   │ 'id_perfil'          │ 'perfil_permissoes'    │ 'id_perfil'           │ null        │ null        │
+│ 164     │ 'perfis'               │ '2200_17713_1_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 165     │ 'perfis'               │ '2200_17713_2_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 166     │ 'perfis'               │ '2200_17713_4_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 167     │ 'perfis'               │ '2200_17713_5_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 168     │ 'perfis'               │ 'perfis_nome_key'                          │ 'UNIQUE'        │ 'nome'               │ 'perfis'               │ 'nome'                │ null        │ null        │
+│ 169     │ 'perfis'               │ 'perfis_pkey'                              │ 'PRIMARY KEY'   │ 'id_perfil'          │ 'perfis'               │ 'id_perfil'           │ null        │ null        │
+│ 170     │ 'permissoes'           │ '2200_17725_1_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 171     │ 'permissoes'           │ '2200_17725_2_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 172     │ 'permissoes'           │ '2200_17725_3_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 173     │ 'permissoes'           │ '2200_17725_4_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 174     │ 'permissoes'           │ 'permissoes_codigo_key'                    │ 'UNIQUE'        │ 'codigo'             │ 'permissoes'           │ 'codigo'              │ null        │ null        │
+│ 175     │ 'permissoes'           │ 'permissoes_pkey'                          │ 'PRIMARY KEY'   │ 'id_permissao'       │ 'permissoes'           │ 'id_permissao'        │ null        │ null        │
+│ 176     │ 'presencas'            │ '2200_18008_1_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 177     │ 'presencas'            │ '2200_18008_2_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 178     │ 'presencas'            │ '2200_18008_3_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 179     │ 'presencas'            │ '2200_18008_4_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 180     │ 'presencas'            │ '2200_18008_5_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 181     │ 'presencas'            │ '2200_18008_6_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 182     │ 'presencas'            │ '2200_18008_8_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 183     │ 'presencas'            │ '2200_18008_9_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 184     │ 'presencas'            │ 'presencas_id_aula_fkey'                   │ 'FOREIGN KEY'   │ 'id_aula'            │ 'aulas'                │ 'id_aula'             │ 'NO ACTION' │ 'RESTRICT'  │
+│ 185     │ 'presencas'            │ 'presencas_id_aula_id_utilizador_key'      │ 'UNIQUE'        │ 'id_aula'            │ 'presencas'            │ 'id_aula'             │ null        │ null        │
+│ 186     │ 'presencas'            │ 'presencas_id_aula_id_utilizador_key'      │ 'UNIQUE'        │ 'id_utilizador'      │ 'presencas'            │ 'id_utilizador'       │ null        │ null        │
+│ 187     │ 'presencas'            │ 'presencas_id_aula_id_utilizador_key'      │ 'UNIQUE'        │ 'id_utilizador'      │ 'presencas'            │ 'id_aula'             │ null        │ null        │
+│ 188     │ 'presencas'            │ 'presencas_id_aula_id_utilizador_key'      │ 'UNIQUE'        │ 'id_aula'            │ 'presencas'            │ 'id_utilizador'       │ null        │ null        │
+│ 189     │ 'presencas'            │ 'presencas_id_utilizador_fkey'             │ 'FOREIGN KEY'   │ 'id_utilizador'      │ 'utilizadores'         │ 'id_utilizador'       │ 'NO ACTION' │ 'RESTRICT'  │
+│ 190     │ 'presencas'            │ 'presencas_metodo_check'                   │ 'CHECK'         │ null                 │ 'presencas'            │ 'metodo'              │ null        │ null        │
+│ 191     │ 'presencas'            │ 'presencas_pkey'                           │ 'PRIMARY KEY'   │ 'id_presenca'        │ 'presencas'            │ 'id_presenca'         │ null        │ null        │
+│ 192     │ 'sessoes'              │ '2200_17768_1_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 193     │ 'sessoes'              │ '2200_17768_2_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 194     │ 'sessoes'              │ '2200_17768_3_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 195     │ 'sessoes'              │ '2200_17768_6_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 196     │ 'sessoes'              │ '2200_17768_8_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 197     │ 'sessoes'              │ 'sessoes_id_utilizador_fkey'               │ 'FOREIGN KEY'   │ 'id_utilizador'      │ 'utilizadores'         │ 'id_utilizador'       │ 'NO ACTION' │ 'CASCADE'   │
+│ 198     │ 'sessoes'              │ 'sessoes_pkey'                             │ 'PRIMARY KEY'   │ 'id_sessao'          │ 'sessoes'              │ 'id_sessao'           │ null        │ null        │
+│ 199     │ 'sessoes'              │ 'sessoes_refresh_token_hash_key'           │ 'UNIQUE'        │ 'refresh_token_hash' │ 'sessoes'              │ 'refresh_token_hash'  │ null        │ null        │
+│ 200     │ 'turmas'               │ '2200_17829_10_not_null'                   │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 201     │ 'turmas'               │ '2200_17829_1_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 202     │ 'turmas'               │ '2200_17829_2_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 203     │ 'turmas'               │ '2200_17829_3_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 204     │ 'turmas'               │ '2200_17829_4_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 205     │ 'turmas'               │ '2200_17829_8_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 206     │ 'turmas'               │ '2200_17829_9_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 207     │ 'turmas'               │ 'turmas_ano_check'                         │ 'CHECK'         │ null                 │ 'turmas'               │ 'ano'                 │ null        │ null        │
+│ 208     │ 'turmas'               │ 'turmas_check'                             │ 'CHECK'         │ null                 │ 'turmas'               │ 'data_fim'            │ null        │ null        │
+│ 209     │ 'turmas'               │ 'turmas_check'                             │ 'CHECK'         │ null                 │ 'turmas'               │ 'data_inicio'         │ null        │ null        │
+│ 210     │ 'turmas'               │ 'turmas_codigo_key'                        │ 'UNIQUE'        │ 'codigo'             │ 'turmas'               │ 'codigo'              │ null        │ null        │
+│ 211     │ 'turmas'               │ 'turmas_id_curso_fkey'                     │ 'FOREIGN KEY'   │ 'id_curso'           │ 'cursos'               │ 'id_curso'            │ 'NO ACTION' │ 'RESTRICT'  │
+│ 212     │ 'turmas'               │ 'turmas_pkey'                              │ 'PRIMARY KEY'   │ 'id_turma'           │ 'turmas'               │ 'id_turma'            │ null        │ null        │
+│ 213     │ 'utilizadores'         │ '2200_17751_10_not_null'                   │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 214     │ 'utilizadores'         │ '2200_17751_1_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 215     │ 'utilizadores'         │ '2200_17751_2_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 216     │ 'utilizadores'         │ '2200_17751_3_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 217     │ 'utilizadores'         │ '2200_17751_4_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 218     │ 'utilizadores'         │ '2200_17751_5_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 219     │ 'utilizadores'         │ '2200_17751_7_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 220     │ 'utilizadores'         │ '2200_17751_9_not_null'                    │ 'CHECK'         │ null                 │ null                   │ null                  │ null        │ null        │
+│ 221     │ 'utilizadores'         │ 'utilizadores_email_key'                   │ 'UNIQUE'        │ 'email'              │ 'utilizadores'         │ 'email'               │ null        │ null        │
+│ 222     │ 'utilizadores'         │ 'utilizadores_id_perfil_fkey'              │ 'FOREIGN KEY'   │ 'id_perfil'          │ 'perfis'               │ 'id_perfil'           │ 'NO ACTION' │ 'RESTRICT'  │
+│ 223     │ 'utilizadores'         │ 'utilizadores_pkey'                        │ 'PRIMARY KEY'   │ 'id_utilizador'      │ 'utilizadores'         │ 'id_utilizador'       │ null        │ null        │
+└─────────┴────────────────────────┴────────────────────────────────────────────┴─────────────────┴──────────────────────┴────────────────────────┴───────────────────────┴─────────────┴─────────────┘
+========== ENUMS ==========
+┌─────────┬───────────────────────┬──────────────┬───────────────┐
+│ (index) │ enum_name             │ enum_value   │ enumsortorder │
+├─────────┼───────────────────────┼──────────────┼───────────────┤
+│ 0       │ 'estado_aula'         │ 'AGENDADA'   │ 1             │
+│ 1       │ 'estado_aula'         │ 'ATIVA'      │ 2             │
+│ 2       │ 'estado_aula'         │ 'FINALIZADA' │ 3             │
+│ 3       │ 'estado_aula'         │ 'CANCELADA'  │ 4             │
+│ 4       │ 'estado_justificacao' │ 'PENDENTE'   │ 1             │
+│ 5       │ 'estado_justificacao' │ 'ACEITE'     │ 2             │
+│ 6       │ 'estado_justificacao' │ 'REJEITADA'  │ 3             │
+│ 7       │ 'estado_marcacao'     │ 'ABERTA'     │ 1             │
+│ 8       │ 'estado_marcacao'     │ 'ENCERRADA'  │ 2             │
+│ 9       │ 'estado_matricula'    │ 'ATIVA'      │ 1             │
+│ 10      │ 'estado_matricula'    │ 'CONCLUIDA'  │ 2             │
+│ 11      │ 'estado_matricula'    │ 'CANCELADA'  │ 3             │
+│ 12      │ 'estado_matricula'    │ 'SUSPENSA'   │ 4             │
+│ 13      │ 'estado_presenca'     │ 'PRESENTE'   │ 1             │
+│ 14      │ 'estado_presenca'     │ 'ATRASADO'   │ 2             │
+│ 15      │ 'estado_presenca'     │ 'AUSENTE'    │ 3             │
+│ 16      │ 'estado_registo'      │ 'ATIVO'      │ 1             │
+│ 17      │ 'estado_registo'      │ 'INATIVO'    │ 2             │
+│ 18      │ 'estado_utilizador'   │ 'ATIVO'      │ 1             │
+│ 19      │ 'estado_utilizador'   │ 'INATIVO'    │ 2             │
+│ 20      │ 'estado_utilizador'   │ 'SUSPENSO'   │ 3             │
+│ 21      │ 'tipo_codigo_qr'      │ 'PRESENCA'   │ 1             │
+└─────────┴───────────────────────┴──────────────┴───────────────┘
+========== ÍNDICES ==========
+┌─────────┬────────────────────────┬───────────────────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ (index) │ tablename              │ indexname                             │ indexdef                                                                                                                │
+├─────────┼────────────────────────┼───────────────────────────────────────┼─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ 0       │ 'auditoria'            │ 'auditoria_pkey'                      │ 'CREATE UNIQUE INDEX auditoria_pkey ON public.auditoria USING btree (id_auditoria)'                                     │
+│ 1       │ 'auditoria'            │ 'idx_auditoria_entidade_data'         │ 'CREATE INDEX idx_auditoria_entidade_data ON public.auditoria USING btree (entidade, ocorrido_em DESC)'                 │
+│ 2       │ 'auditoria'            │ 'idx_auditoria_utilizador_data'       │ 'CREATE INDEX idx_auditoria_utilizador_data ON public.auditoria USING btree (id_utilizador, ocorrido_em DESC)'          │
+│ 3       │ 'aulas'                │ 'aulas_pkey'                          │ 'CREATE UNIQUE INDEX aulas_pkey ON public.aulas USING btree (id_aula)'                                                  │
+│ 4       │ 'aulas'                │ 'idx_aulas_formador_data'             │ 'CREATE INDEX idx_aulas_formador_data ON public.aulas USING btree (id_formador, data_aula)'                             │
+│ 5       │ 'aulas'                │ 'idx_aulas_turma_data'                │ 'CREATE INDEX idx_aulas_turma_data ON public.aulas USING btree (id_turma, data_aula)'                                   │
+│ 6       │ 'codigos_qr'           │ 'codigos_qr_codigo_hash_key'          │ 'CREATE UNIQUE INDEX codigos_qr_codigo_hash_key ON public.codigos_qr USING btree (codigo_hash)'                         │
+│ 7       │ 'codigos_qr'           │ 'codigos_qr_pkey'                     │ 'CREATE UNIQUE INDEX codigos_qr_pkey ON public.codigos_qr USING btree (id_codigo_qr)'                                   │
+│ 8       │ 'codigos_qr'           │ 'idx_codigos_qr_marcacao_expira'      │ 'CREATE INDEX idx_codigos_qr_marcacao_expira ON public.codigos_qr USING btree (id_marcacao, expira_em)'                 │
+│ 9       │ 'correcoes_presenca'   │ 'correcoes_presenca_pkey'             │ 'CREATE UNIQUE INDEX correcoes_presenca_pkey ON public.correcoes_presenca USING btree (id_correcao)'                    │
+│ 10      │ 'cursos'               │ 'cursos_pkey'                         │ 'CREATE UNIQUE INDEX cursos_pkey ON public.cursos USING btree (id_curso)'                                               │
+│ 11      │ 'disciplinas'          │ 'disciplinas_id_curso_nome_key'       │ 'CREATE UNIQUE INDEX disciplinas_id_curso_nome_key ON public.disciplinas USING btree (id_curso, nome)'                  │
+│ 12      │ 'disciplinas'          │ 'disciplinas_pkey'                    │ 'CREATE UNIQUE INDEX disciplinas_pkey ON public.disciplinas USING btree (id_disciplina)'                                │
+│ 13      │ 'disciplinas'          │ 'idx_disciplinas_curso'               │ 'CREATE INDEX idx_disciplinas_curso ON public.disciplinas USING btree (id_curso)'                                       │
+│ 14      │ 'faltas'               │ 'faltas_id_presenca_key'              │ 'CREATE UNIQUE INDEX faltas_id_presenca_key ON public.faltas USING btree (id_presenca)'                                 │
+│ 15      │ 'faltas'               │ 'faltas_pkey'                         │ 'CREATE UNIQUE INDEX faltas_pkey ON public.faltas USING btree (id_falta)'                                               │
+│ 16      │ 'faltas'               │ 'idx_faltas_estado'                   │ 'CREATE INDEX idx_faltas_estado ON public.faltas USING btree (estado_justificacao, created_at DESC)'                    │
+│ 17      │ 'formador_disciplinas' │ 'formador_disciplinas_pkey'           │ 'CREATE UNIQUE INDEX formador_disciplinas_pkey ON public.formador_disciplinas USING btree (id_formador, id_disciplina)' │
+│ 18      │ 'formadores'           │ 'formadores_id_utilizador_key'        │ 'CREATE UNIQUE INDEX formadores_id_utilizador_key ON public.formadores USING btree (id_utilizador)'                     │
+│ 19      │ 'formadores'           │ 'formadores_numero_funcionario_key'   │ 'CREATE UNIQUE INDEX formadores_numero_funcionario_key ON public.formadores USING btree (numero_funcionario)'           │
+│ 20      │ 'formadores'           │ 'formadores_pkey'                     │ 'CREATE UNIQUE INDEX formadores_pkey ON public.formadores USING btree (id_formador)'                                    │
+│ 21      │ 'formandos'            │ 'formandos_id_utilizador_key'         │ 'CREATE UNIQUE INDEX formandos_id_utilizador_key ON public.formandos USING btree (id_utilizador)'                       │
+│ 22      │ 'formandos'            │ 'formandos_numero_processo_key'       │ 'CREATE UNIQUE INDEX formandos_numero_processo_key ON public.formandos USING btree (numero_processo)'                   │
+│ 23      │ 'formandos'            │ 'formandos_pkey'                      │ 'CREATE UNIQUE INDEX formandos_pkey ON public.formandos USING btree (id_formando)'                                      │
+│ 24      │ 'historico_presencas'  │ 'historico_presencas_pkey'            │ 'CREATE UNIQUE INDEX historico_presencas_pkey ON public.historico_presencas USING btree (id_historico)'                 │
+│ 25      │ 'horarios'             │ 'horarios_pkey'                       │ 'CREATE UNIQUE INDEX horarios_pkey ON public.horarios USING btree (id_horario)'                                         │
+│ 26      │ 'horarios'             │ 'idx_horarios_turma_dia'              │ 'CREATE INDEX idx_horarios_turma_dia ON public.horarios USING btree (id_turma, dia_semana)'                             │
+│ 27      │ 'marcacoes'            │ 'marcacoes_id_aula_key'               │ 'CREATE UNIQUE INDEX marcacoes_id_aula_key ON public.marcacoes USING btree (id_aula)'                                   │
+│ 28      │ 'marcacoes'            │ 'marcacoes_pkey'                      │ 'CREATE UNIQUE INDEX marcacoes_pkey ON public.marcacoes USING btree (id_marcacao)'                                      │
+│ 29      │ 'matriculas'           │ 'idx_matriculas_formando_estado'      │ 'CREATE INDEX idx_matriculas_formando_estado ON public.matriculas USING btree (id_formando, estado)'                    │
+│ 30      │ 'matriculas'           │ 'idx_matriculas_turma_estado'         │ 'CREATE INDEX idx_matriculas_turma_estado ON public.matriculas USING btree (id_turma, estado)'                          │
+│ 31      │ 'matriculas'           │ 'matriculas_id_formando_id_turma_key' │ 'CREATE UNIQUE INDEX matriculas_id_formando_id_turma_key ON public.matriculas USING btree (id_formando, id_turma)'      │
+│ 32      │ 'matriculas'           │ 'matriculas_pkey'                     │ 'CREATE UNIQUE INDEX matriculas_pkey ON public.matriculas USING btree (id_matricula)'                                   │
+│ 33      │ 'perfil_permissoes'    │ 'perfil_permissoes_pkey'              │ 'CREATE UNIQUE INDEX perfil_permissoes_pkey ON public.perfil_permissoes USING btree (id_perfil, id_permissao)'          │
+│ 34      │ 'perfis'               │ 'perfis_nome_key'                     │ 'CREATE UNIQUE INDEX perfis_nome_key ON public.perfis USING btree (nome)'                                               │
+│ 35      │ 'perfis'               │ 'perfis_pkey'                         │ 'CREATE UNIQUE INDEX perfis_pkey ON public.perfis USING btree (id_perfil)'                                              │
+│ 36      │ 'permissoes'           │ 'permissoes_codigo_key'               │ 'CREATE UNIQUE INDEX permissoes_codigo_key ON public.permissoes USING btree (codigo)'                                   │
+│ 37      │ 'permissoes'           │ 'permissoes_pkey'                     │ 'CREATE UNIQUE INDEX permissoes_pkey ON public.permissoes USING btree (id_permissao)'                                   │
+│ 38      │ 'presencas'            │ 'idx_presencas_aula_estado'           │ 'CREATE INDEX idx_presencas_aula_estado ON public.presencas USING btree (id_aula, estado)'                              │
+│ 39      │ 'presencas'            │ 'idx_presencas_utilizador'            │ 'CREATE INDEX idx_presencas_utilizador ON public.presencas USING btree (id_utilizador, registada_em DESC)'              │
+│ 40      │ 'presencas'            │ 'presencas_id_aula_id_utilizador_key' │ 'CREATE UNIQUE INDEX presencas_id_aula_id_utilizador_key ON public.presencas USING btree (id_aula, id_utilizador)'      │
+│ 41      │ 'presencas'            │ 'presencas_pkey'                      │ 'CREATE UNIQUE INDEX presencas_pkey ON public.presencas USING btree (id_presenca)'                                      │
+│ 42      │ 'sessoes'              │ 'sessoes_pkey'                        │ 'CREATE UNIQUE INDEX sessoes_pkey ON public.sessoes USING btree (id_sessao)'                                            │
+│ 43      │ 'sessoes'              │ 'sessoes_refresh_token_hash_key'      │ 'CREATE UNIQUE INDEX sessoes_refresh_token_hash_key ON public.sessoes USING btree (refresh_token_hash)'                 │
+│ 44      │ 'turmas'               │ 'idx_turmas_curso'                    │ 'CREATE INDEX idx_turmas_curso ON public.turmas USING btree (id_curso)'                                                 │
+│ 45      │ 'turmas'               │ 'turmas_codigo_key'                   │ 'CREATE UNIQUE INDEX turmas_codigo_key ON public.turmas USING btree (codigo)'                                           │
+│ 46      │ 'turmas'               │ 'turmas_pkey'                         │ 'CREATE UNIQUE INDEX turmas_pkey ON public.turmas USING btree (id_turma)'                                               │
+│ 47      │ 'utilizadores'         │ 'utilizadores_email_key'              │ 'CREATE UNIQUE INDEX utilizadores_email_key ON public.utilizadores USING btree (email)'                                 │
+│ 48      │ 'utilizadores'         │ 'utilizadores_pkey'                   │ 'CREATE UNIQUE INDEX utilizadores_pkey ON public.utilizadores USING btree (id_utilizador)'                              │
+└─────────┴────────────────────────┴───────────────────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+========== CONSTRAINTS UNIQUE ==========
+┌─────────┬────────────────┬───────────────────────────────────────┬──────────────────────┐
+│ (index) │ table_name     │ constraint_name                       │ column_name          │
+├─────────┼────────────────┼───────────────────────────────────────┼──────────────────────┤
+│ 0       │ 'codigos_qr'   │ 'codigos_qr_codigo_hash_key'          │ 'codigo_hash'        │
+│ 1       │ 'disciplinas'  │ 'disciplinas_id_curso_nome_key'       │ 'id_curso'           │
+│ 2       │ 'disciplinas'  │ 'disciplinas_id_curso_nome_key'       │ 'nome'               │
+│ 3       │ 'faltas'       │ 'faltas_id_presenca_key'              │ 'id_presenca'        │
+│ 4       │ 'formadores'   │ 'formadores_id_utilizador_key'        │ 'id_utilizador'      │
+│ 5       │ 'formadores'   │ 'formadores_numero_funcionario_key'   │ 'numero_funcionario' │
+│ 6       │ 'formandos'    │ 'formandos_id_utilizador_key'         │ 'id_utilizador'      │
+│ 7       │ 'formandos'    │ 'formandos_numero_processo_key'       │ 'numero_processo'    │
+│ 8       │ 'marcacoes'    │ 'marcacoes_id_aula_key'               │ 'id_aula'            │
+│ 9       │ 'matriculas'   │ 'matriculas_id_formando_id_turma_key' │ 'id_formando'        │
+│ 10      │ 'matriculas'   │ 'matriculas_id_formando_id_turma_key' │ 'id_turma'           │
+│ 11      │ 'perfis'       │ 'perfis_nome_key'                     │ 'nome'               │
+│ 12      │ 'permissoes'   │ 'permissoes_codigo_key'               │ 'codigo'             │
+│ 13      │ 'presencas'    │ 'presencas_id_aula_id_utilizador_key' │ 'id_utilizador'      │
+│ 14      │ 'presencas'    │ 'presencas_id_aula_id_utilizador_key' │ 'id_aula'            │
+│ 15      │ 'sessoes'      │ 'sessoes_refresh_token_hash_key'      │ 'refresh_token_hash' │
+│ 16      │ 'turmas'       │ 'turmas_codigo_key'                   │ 'codigo'             │
+│ 17      │ 'utilizadores' │ 'utilizadores_email_key'              │ 'email'              │
+└─────────┴────────────────┴───────────────────────────────────────┴──────────────────────┘
+========== FIM DO INVENTÁRIO ==========
